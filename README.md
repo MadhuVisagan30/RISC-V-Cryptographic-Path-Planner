@@ -8,6 +8,10 @@ The application accepts a current node and either a plain next-node value or an 
 
 Task 3B integrates this C program with the custom RISC-V processor developed in the earlier processor task. The software communicates with the processor's data memory through a memory-mapped interface.
 
+## Logic Quest Arena
+
+![Figure 1: Arena nodes N1 to N36, with the weight of every line](assets/path_planner_arena.webp)
+
 ## Task 3A — Software and algorithms
 
 ### PRESENT-80 decryption
