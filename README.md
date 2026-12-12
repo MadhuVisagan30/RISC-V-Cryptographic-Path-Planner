@@ -67,10 +67,10 @@ The Task 3A application is integrated with the custom five-stage pipelined RISC-
 ## Task 3B – Simulation Transcript Outputs
 
 ### 1. Initial Decryption and Path Planning
-![Initial Decryption and Path Planning](Task_3B_RISCV_Integration/outputs/task3b_transcript_initial_decryption_and_path_planning.png)
+![Initial Decryption and Path Planning](Task_3B_RISCV_Integration/outputs/task3b_transcript_initial_decryption_and_path.png)
 
 ### 2. Repeated Reset Execution
-![Repeated Reset Execution](Task_3B_RISCV_Integration/outputs/task3b_transcript_repeated_reset_runs.png)
+![Repeated Reset Execution](Task_3B_RISCV_Integration/outputs/task3b_transcript_repeated_reset_runs_1.png)
 
 ### 3. Final Verification
 ![Final Verification](Task_3B_RISCV_Integration/outputs/task3b_transcript_final_verification.png)
