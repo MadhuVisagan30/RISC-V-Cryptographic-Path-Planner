@@ -1,0 +1,14 @@
+Analysis & Synthesis Status : Successful - Fri Oct 30 20:29:06 2026
+Quartus Prime Version : 20.1.1 Build 720 11/11/2020 SJ Lite Edition
+Revision Name : pl_riscv_cpu
+Top-level Entity Name : pl_riscv_cpu
+Family : Cyclone IV E
+Total logic elements : 11,637
+    Total combinational functions : 7,573
+    Dedicated logic registers : 4,718
+Total registers : 4718
+Total pins : 292
+Total virtual pins : 0
+Total memory bits : 2,048
+Embedded Multiplier 9-bit elements : 0
+Total PLLs : 0

@@ -1,0 +1,18 @@
+# Quartus generated files
+db/
+incremental_db/
+output_files/*.sof
+output_files/*.pof
+output_files/*.jdi
+*.qws
+
+# ModelSim generated files
+work/
+transcript
+vsim.wlf
+*.vcd
+
+# Editor / OS
+*.bak
+.DS_Store
+.vscode/

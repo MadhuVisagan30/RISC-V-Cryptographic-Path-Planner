@@ -1,0 +1,1425 @@
+Analysis & Synthesis report for pl_riscv_cpu
+Fri Oct 30 20:29:06 2026
+Quartus Prime Version 20.1.1 Build 720 11/11/2020 SJ Lite Edition
+
+
+---------------------
+; Table of Contents ;
+---------------------
+  1. Legal Notice
+  2. Analysis & Synthesis Summary
+  3. Analysis & Synthesis Settings
+  4. Parallel Compilation
+  5. Analysis & Synthesis Source Files Read
+  6. Analysis & Synthesis Resource Usage Summary
+  7. Analysis & Synthesis Resource Utilization by Entity
+  8. Analysis & Synthesis RAM Summary
+  9. Registers Removed During Synthesis
+ 10. General Register Statistics
+ 11. Multiplexer Restructuring Statistics (Restructuring Performed)
+ 12. Source assignments for riscv_cpu:rvcpu|datapath:dp|reg_file:rf|altsyncram:reg_file_arr_rtl_0|altsyncram_84i1:auto_generated
+ 13. Source assignments for riscv_cpu:rvcpu|datapath:dp|reg_file:rf|altsyncram:reg_file_arr_rtl_1|altsyncram_84i1:auto_generated
+ 14. Parameter Settings for User Entity Instance: riscv_cpu:rvcpu|datapath:dp|mux2:pcmux
+ 15. Parameter Settings for User Entity Instance: riscv_cpu:rvcpu|datapath:dp|mux2:jalrmux
+ 16. Parameter Settings for User Entity Instance: riscv_cpu:rvcpu|datapath:dp|reset_ff:pcreg
+ 17. Parameter Settings for User Entity Instance: riscv_cpu:rvcpu|datapath:dp|adder:pcadd4
+ 18. Parameter Settings for User Entity Instance: riscv_cpu:rvcpu|datapath:dp|reg_file:rf
+ 19. Parameter Settings for User Entity Instance: riscv_cpu:rvcpu|datapath:dp|mux3:forward_a
+ 20. Parameter Settings for User Entity Instance: riscv_cpu:rvcpu|datapath:dp|mux3:forward_b
+ 21. Parameter Settings for User Entity Instance: riscv_cpu:rvcpu|datapath:dp|mux2:srcb_mux
+ 22. Parameter Settings for User Entity Instance: riscv_cpu:rvcpu|datapath:dp|alu:alu
+ 23. Parameter Settings for User Entity Instance: riscv_cpu:rvcpu|datapath:dp|adder:branch_adder
+ 24. Parameter Settings for User Entity Instance: riscv_cpu:rvcpu|datapath:dp|mux4:resultmux
+ 25. Parameter Settings for User Entity Instance: instr_mem:instrmem
+ 26. Parameter Settings for User Entity Instance: data_mem:datamem
+ 27. Parameter Settings for Inferred Entity Instance: riscv_cpu:rvcpu|datapath:dp|reg_file:rf|altsyncram:reg_file_arr_rtl_0
+ 28. Parameter Settings for Inferred Entity Instance: riscv_cpu:rvcpu|datapath:dp|reg_file:rf|altsyncram:reg_file_arr_rtl_1
+ 29. altsyncram Parameter Settings by Entity Instance
+ 30. Port Connectivity Checks: "riscv_cpu:rvcpu|datapath:dp|pl_reg_mw:plmw"
+ 31. Port Connectivity Checks: "riscv_cpu:rvcpu|datapath:dp|alu:alu"
+ 32. Port Connectivity Checks: "riscv_cpu:rvcpu|datapath:dp|adder:pcadd4"
+ 33. Port Connectivity Checks: "riscv_cpu:rvcpu|datapath:dp|mux2:jalrmux"
+ 34. Port Connectivity Checks: "riscv_cpu:rvcpu|controller:c"
+ 35. Post-Synthesis Netlist Statistics for Top Partition
+ 36. Elapsed Time Per Partition
+ 37. Analysis & Synthesis Messages
+
+
+
+----------------
+; Legal Notice ;
+----------------
+Copyright (C) 2020  Intel Corporation. All rights reserved.
+Your use of Intel Corporation's design tools, logic functions 
+and other software and tools, and any partner logic 
+functions, and any output files from any of the foregoing 
+(including device programming or simulation files), and any 
+associated documentation or information are expressly subject 
+to the terms and conditions of the Intel Program License 
+Subscription Agreement, the Intel Quartus Prime License Agreement,
+the Intel FPGA IP License Agreement, or other applicable license
+agreement, including, without limitation, that your use is for
+the sole purpose of programming logic devices manufactured by
+Intel and sold by Intel or its authorized distributors.  Please
+refer to the applicable agreement for further details, at
+https://fpgasoftware.intel.com/eula.
+
+
+
++----------------------------------------------------------------------------------+
+; Analysis & Synthesis Summary                                                     ;
++------------------------------------+---------------------------------------------+
+; Analysis & Synthesis Status        ; Successful - Fri Oct 30 20:29:06 2026       ;
+; Quartus Prime Version              ; 20.1.1 Build 720 11/11/2020 SJ Lite Edition ;
+; Revision Name                      ; pl_riscv_cpu                                ;
+; Top-level Entity Name              ; pl_riscv_cpu                                ;
+; Family                             ; Cyclone IV E                                ;
+; Total logic elements               ; 11,637                                      ;
+;     Total combinational functions  ; 7,573                                       ;
+;     Dedicated logic registers      ; 4,718                                       ;
+; Total registers                    ; 4718                                        ;
+; Total pins                         ; 292                                         ;
+; Total virtual pins                 ; 0                                           ;
+; Total memory bits                  ; 2,048                                       ;
+; Embedded Multiplier 9-bit elements ; 0                                           ;
+; Total PLLs                         ; 0                                           ;
++------------------------------------+---------------------------------------------+
+
+
++------------------------------------------------------------------------------------------------------------+
+; Analysis & Synthesis Settings                                                                              ;
++------------------------------------------------------------------+--------------------+--------------------+
+; Option                                                           ; Setting            ; Default Value      ;
++------------------------------------------------------------------+--------------------+--------------------+
+; Device                                                           ; EP4CE22F17C6       ;                    ;
+; Top-level entity name                                            ; pl_riscv_cpu       ; pl_riscv_cpu       ;
+; Family name                                                      ; Cyclone IV E       ; Cyclone V          ;
+; Use smart compilation                                            ; Off                ; Off                ;
+; Enable parallel Assembler and Timing Analyzer during compilation ; On                 ; On                 ;
+; Enable compact report table                                      ; Off                ; Off                ;
+; Restructure Multiplexers                                         ; Auto               ; Auto               ;
+; Create Debugging Nodes for IP Cores                              ; Off                ; Off                ;
+; Preserve fewer node names                                        ; On                 ; On                 ;
+; Intel FPGA IP Evaluation Mode                                    ; Enable             ; Enable             ;
+; Verilog Version                                                  ; Verilog_2001       ; Verilog_2001       ;
+; VHDL Version                                                     ; VHDL_1993          ; VHDL_1993          ;
+; State Machine Processing                                         ; Auto               ; Auto               ;
+; Safe State Machine                                               ; Off                ; Off                ;
+; Extract Verilog State Machines                                   ; On                 ; On                 ;
+; Extract VHDL State Machines                                      ; On                 ; On                 ;
+; Ignore Verilog initial constructs                                ; Off                ; Off                ;
+; Iteration limit for constant Verilog loops                       ; 5000               ; 5000               ;
+; Iteration limit for non-constant Verilog loops                   ; 250                ; 250                ;
+; Add Pass-Through Logic to Inferred RAMs                          ; On                 ; On                 ;
+; Infer RAMs from Raw Logic                                        ; On                 ; On                 ;
+; Parallel Synthesis                                               ; On                 ; On                 ;
+; DSP Block Balancing                                              ; Auto               ; Auto               ;
+; NOT Gate Push-Back                                               ; On                 ; On                 ;
+; Power-Up Don't Care                                              ; On                 ; On                 ;
+; Remove Redundant Logic Cells                                     ; Off                ; Off                ;
+; Remove Duplicate Registers                                       ; On                 ; On                 ;
+; Ignore CARRY Buffers                                             ; Off                ; Off                ;
+; Ignore CASCADE Buffers                                           ; Off                ; Off                ;
+; Ignore GLOBAL Buffers                                            ; Off                ; Off                ;
+; Ignore ROW GLOBAL Buffers                                        ; Off                ; Off                ;
+; Ignore LCELL Buffers                                             ; Off                ; Off                ;
+; Ignore SOFT Buffers                                              ; On                 ; On                 ;
+; Limit AHDL Integers to 32 Bits                                   ; Off                ; Off                ;
+; Optimization Technique                                           ; Balanced           ; Balanced           ;
+; Carry Chain Length                                               ; 70                 ; 70                 ;
+; Auto Carry Chains                                                ; On                 ; On                 ;
+; Auto Open-Drain Pins                                             ; On                 ; On                 ;
+; Perform WYSIWYG Primitive Resynthesis                            ; Off                ; Off                ;
+; Auto ROM Replacement                                             ; On                 ; On                 ;
+; Auto RAM Replacement                                             ; On                 ; On                 ;
+; Auto DSP Block Replacement                                       ; On                 ; On                 ;
+; Auto Shift Register Replacement                                  ; Auto               ; Auto               ;
+; Allow Shift Register Merging across Hierarchies                  ; Auto               ; Auto               ;
+; Auto Clock Enable Replacement                                    ; On                 ; On                 ;
+; Strict RAM Replacement                                           ; Off                ; Off                ;
+; Allow Synchronous Control Signals                                ; On                 ; On                 ;
+; Force Use of Synchronous Clear Signals                           ; Off                ; Off                ;
+; Auto RAM Block Balancing                                         ; On                 ; On                 ;
+; Auto RAM to Logic Cell Conversion                                ; Off                ; Off                ;
+; Auto Resource Sharing                                            ; Off                ; Off                ;
+; Allow Any RAM Size For Recognition                               ; Off                ; Off                ;
+; Allow Any ROM Size For Recognition                               ; Off                ; Off                ;
+; Allow Any Shift Register Size For Recognition                    ; Off                ; Off                ;
+; Use LogicLock Constraints during Resource Balancing              ; On                 ; On                 ;
+; Ignore translate_off and synthesis_off directives                ; Off                ; Off                ;
+; Timing-Driven Synthesis                                          ; On                 ; On                 ;
+; Report Parameter Settings                                        ; On                 ; On                 ;
+; Report Source Assignments                                        ; On                 ; On                 ;
+; Report Connectivity Checks                                       ; On                 ; On                 ;
+; Ignore Maximum Fan-Out Assignments                               ; Off                ; Off                ;
+; Synchronization Register Chain Length                            ; 2                  ; 2                  ;
+; Power Optimization During Synthesis                              ; Normal compilation ; Normal compilation ;
+; HDL message level                                                ; Level2             ; Level2             ;
+; Suppress Register Optimization Related Messages                  ; Off                ; Off                ;
+; Number of Removed Registers Reported in Synthesis Report         ; 5000               ; 5000               ;
+; Number of Swept Nodes Reported in Synthesis Report               ; 5000               ; 5000               ;
+; Number of Inverted Registers Reported in Synthesis Report        ; 100                ; 100                ;
+; Clock MUX Protection                                             ; On                 ; On                 ;
+; Auto Gated Clock Conversion                                      ; Off                ; Off                ;
+; Block Design Naming                                              ; Auto               ; Auto               ;
+; SDC constraint protection                                        ; Off                ; Off                ;
+; Synthesis Effort                                                 ; Auto               ; Auto               ;
+; Shift Register Replacement - Allow Asynchronous Clear Signal     ; On                 ; On                 ;
+; Pre-Mapping Resynthesis Optimization                             ; Off                ; Off                ;
+; Analysis & Synthesis Message Level                               ; Medium             ; Medium             ;
+; Disable Register Merging Across Hierarchies                      ; Auto               ; Auto               ;
+; Resource Aware Inference For Block RAM                           ; On                 ; On                 ;
++------------------------------------------------------------------+--------------------+--------------------+
+
+
++------------------------------------------+
+; Parallel Compilation                     ;
++----------------------------+-------------+
+; Processors                 ; Number      ;
++----------------------------+-------------+
+; Number detected on machine ; 16          ;
+; Maximum allowed            ; 16          ;
+;                            ;             ;
+; Average used               ; 1.01        ;
+; Maximum used               ; 16          ;
+;                            ;             ;
+; Usage by Processor         ; % Time Used ;
+;     Processor 1            ; 100.0%      ;
+;     Processor 2            ;   0.1%      ;
+;     Processor 3            ;   0.1%      ;
+;     Processor 4            ;   0.1%      ;
+;     Processor 5            ;   0.0%      ;
+;     Processor 6            ;   0.0%      ;
+;     Processor 7            ;   0.0%      ;
+;     Processor 8            ;   0.0%      ;
+;     Processors 9-16        ;   0.0%      ;
++----------------------------+-------------+
+
+
++--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+; Analysis & Synthesis Source Files Read                                                                                                                                                                                                                                   ;
++------------------------------------------------+-----------------+-------------------------------------------------------+-------------------------------------------------------------------------------------------------------------------------------------+---------+
+; File Name with User-Entered Path               ; Used in Netlist ; File Type                                             ; File Name with Absolute Path                                                                                                        ; Library ;
++------------------------------------------------+-----------------+-------------------------------------------------------+-------------------------------------------------------------------------------------------------------------------------------------+---------+
+; code/pl_riscv_cpu.v                            ; yes             ; User Verilog HDL File                                 ; C:/Users/VISAGAN H T/eYRC_26-27_Logic-Quest_clean/Task_3/Task_3B/task3b_pl_riscv_cpu/code/pl_riscv_cpu.v                            ;         ;
+; code/riscv_cpu.v                               ; yes             ; User Verilog HDL File                                 ; C:/Users/VISAGAN H T/eYRC_26-27_Logic-Quest_clean/Task_3/Task_3B/task3b_pl_riscv_cpu/code/riscv_cpu.v                               ;         ;
+; code/instr_mem.v                               ; yes             ; User Verilog HDL File                                 ; C:/Users/VISAGAN H T/eYRC_26-27_Logic-Quest_clean/Task_3/Task_3B/task3b_pl_riscv_cpu/code/instr_mem.v                               ;         ;
+; code/data_mem.v                                ; yes             ; User Verilog HDL File                                 ; C:/Users/VISAGAN H T/eYRC_26-27_Logic-Quest_clean/Task_3/Task_3B/task3b_pl_riscv_cpu/code/data_mem.v                                ;         ;
+; code/components/hazard_unit.v                  ; yes             ; User Verilog HDL File                                 ; C:/Users/VISAGAN H T/eYRC_26-27_Logic-Quest_clean/Task_3/Task_3B/task3b_pl_riscv_cpu/code/components/hazard_unit.v                  ;         ;
+; code/components/pl_reg_em.v                    ; yes             ; User Verilog HDL File                                 ; C:/Users/VISAGAN H T/eYRC_26-27_Logic-Quest_clean/Task_3/Task_3B/task3b_pl_riscv_cpu/code/components/pl_reg_em.v                    ;         ;
+; code/components/pl_reg_de.v                    ; yes             ; User Verilog HDL File                                 ; C:/Users/VISAGAN H T/eYRC_26-27_Logic-Quest_clean/Task_3/Task_3B/task3b_pl_riscv_cpu/code/components/pl_reg_de.v                    ;         ;
+; code/components/pl_reg_mw.v                    ; yes             ; User Verilog HDL File                                 ; C:/Users/VISAGAN H T/eYRC_26-27_Logic-Quest_clean/Task_3/Task_3B/task3b_pl_riscv_cpu/code/components/pl_reg_mw.v                    ;         ;
+; code/components/pl_reg_fd.v                    ; yes             ; User Verilog HDL File                                 ; C:/Users/VISAGAN H T/eYRC_26-27_Logic-Quest_clean/Task_3/Task_3B/task3b_pl_riscv_cpu/code/components/pl_reg_fd.v                    ;         ;
+; code/components/reset_ff.v                     ; yes             ; User Verilog HDL File                                 ; C:/Users/VISAGAN H T/eYRC_26-27_Logic-Quest_clean/Task_3/Task_3B/task3b_pl_riscv_cpu/code/components/reset_ff.v                     ;         ;
+; code/components/reg_file.v                     ; yes             ; User Verilog HDL File                                 ; C:/Users/VISAGAN H T/eYRC_26-27_Logic-Quest_clean/Task_3/Task_3B/task3b_pl_riscv_cpu/code/components/reg_file.v                     ;         ;
+; code/components/mux4.v                         ; yes             ; User Verilog HDL File                                 ; C:/Users/VISAGAN H T/eYRC_26-27_Logic-Quest_clean/Task_3/Task_3B/task3b_pl_riscv_cpu/code/components/mux4.v                         ;         ;
+; code/components/mux3.v                         ; yes             ; User Verilog HDL File                                 ; C:/Users/VISAGAN H T/eYRC_26-27_Logic-Quest_clean/Task_3/Task_3B/task3b_pl_riscv_cpu/code/components/mux3.v                         ;         ;
+; code/components/mux2.v                         ; yes             ; User Verilog HDL File                                 ; C:/Users/VISAGAN H T/eYRC_26-27_Logic-Quest_clean/Task_3/Task_3B/task3b_pl_riscv_cpu/code/components/mux2.v                         ;         ;
+; code/components/main_decoder.v                 ; yes             ; User Verilog HDL File                                 ; C:/Users/VISAGAN H T/eYRC_26-27_Logic-Quest_clean/Task_3/Task_3B/task3b_pl_riscv_cpu/code/components/main_decoder.v                 ;         ;
+; code/components/imm_extend.v                   ; yes             ; User Verilog HDL File                                 ; C:/Users/VISAGAN H T/eYRC_26-27_Logic-Quest_clean/Task_3/Task_3B/task3b_pl_riscv_cpu/code/components/imm_extend.v                   ;         ;
+; code/components/datapath.v                     ; yes             ; User Verilog HDL File                                 ; C:/Users/VISAGAN H T/eYRC_26-27_Logic-Quest_clean/Task_3/Task_3B/task3b_pl_riscv_cpu/code/components/datapath.v                     ;         ;
+; code/components/controller.v                   ; yes             ; User Verilog HDL File                                 ; C:/Users/VISAGAN H T/eYRC_26-27_Logic-Quest_clean/Task_3/Task_3B/task3b_pl_riscv_cpu/code/components/controller.v                   ;         ;
+; code/components/alu_decoder.v                  ; yes             ; User Verilog HDL File                                 ; C:/Users/VISAGAN H T/eYRC_26-27_Logic-Quest_clean/Task_3/Task_3B/task3b_pl_riscv_cpu/code/components/alu_decoder.v                  ;         ;
+; code/components/alu.v                          ; yes             ; User Verilog HDL File                                 ; C:/Users/VISAGAN H T/eYRC_26-27_Logic-Quest_clean/Task_3/Task_3B/task3b_pl_riscv_cpu/code/components/alu.v                          ;         ;
+; code/components/adder.v                        ; yes             ; User Verilog HDL File                                 ; C:/Users/VISAGAN H T/eYRC_26-27_Logic-Quest_clean/Task_3/Task_3B/task3b_pl_riscv_cpu/code/components/adder.v                        ;         ;
+; code/program.hex                               ; yes             ; Auto-Found Hexadecimal (Intel-Format) File            ; C:/Users/VISAGAN H T/eYRC_26-27_Logic-Quest_clean/Task_3/Task_3B/task3b_pl_riscv_cpu/code/program.hex                               ;         ;
+; altsyncram.tdf                                 ; yes             ; Megafunction                                          ; c:/intelfpga_lite/20.1/quartus/libraries/megafunctions/altsyncram.tdf                                                               ;         ;
+; stratix_ram_block.inc                          ; yes             ; Megafunction                                          ; c:/intelfpga_lite/20.1/quartus/libraries/megafunctions/stratix_ram_block.inc                                                        ;         ;
+; lpm_mux.inc                                    ; yes             ; Megafunction                                          ; c:/intelfpga_lite/20.1/quartus/libraries/megafunctions/lpm_mux.inc                                                                  ;         ;
+; lpm_decode.inc                                 ; yes             ; Megafunction                                          ; c:/intelfpga_lite/20.1/quartus/libraries/megafunctions/lpm_decode.inc                                                               ;         ;
+; aglobal201.inc                                 ; yes             ; Megafunction                                          ; c:/intelfpga_lite/20.1/quartus/libraries/megafunctions/aglobal201.inc                                                               ;         ;
+; a_rdenreg.inc                                  ; yes             ; Megafunction                                          ; c:/intelfpga_lite/20.1/quartus/libraries/megafunctions/a_rdenreg.inc                                                                ;         ;
+; altrom.inc                                     ; yes             ; Megafunction                                          ; c:/intelfpga_lite/20.1/quartus/libraries/megafunctions/altrom.inc                                                                   ;         ;
+; altram.inc                                     ; yes             ; Megafunction                                          ; c:/intelfpga_lite/20.1/quartus/libraries/megafunctions/altram.inc                                                                   ;         ;
+; altdpram.inc                                   ; yes             ; Megafunction                                          ; c:/intelfpga_lite/20.1/quartus/libraries/megafunctions/altdpram.inc                                                                 ;         ;
+; db/altsyncram_84i1.tdf                         ; yes             ; Auto-Generated Megafunction                           ; C:/Users/VISAGAN H T/eYRC_26-27_Logic-Quest_clean/Task_3/Task_3B/task3b_pl_riscv_cpu/db/altsyncram_84i1.tdf                         ;         ;
+; db/pl_riscv_cpu.ram0_reg_file_c5668544.hdl.mif ; yes             ; Auto-Generated Auto-Found Memory Initialization File  ; C:/Users/VISAGAN H T/eYRC_26-27_Logic-Quest_clean/Task_3/Task_3B/task3b_pl_riscv_cpu/db/pl_riscv_cpu.ram0_reg_file_c5668544.hdl.mif ;         ;
++------------------------------------------------+-----------------+-------------------------------------------------------+-------------------------------------------------------------------------------------------------------------------------------------+---------+
+
+
++---------------------------------------------------------+
+; Analysis & Synthesis Resource Usage Summary             ;
++---------------------------------------------+-----------+
+; Resource                                    ; Usage     ;
++---------------------------------------------+-----------+
+; Estimated Total logic elements              ; 11,637    ;
+;                                             ;           ;
+; Total combinational functions               ; 7573      ;
+; Logic element usage by number of LUT inputs ;           ;
+;     -- 4 input functions                    ; 6189      ;
+;     -- 3 input functions                    ; 874       ;
+;     -- <=2 input functions                  ; 510       ;
+;                                             ;           ;
+; Logic elements by mode                      ;           ;
+;     -- normal mode                          ; 7328      ;
+;     -- arithmetic mode                      ; 245       ;
+;                                             ;           ;
+; Total registers                             ; 4718      ;
+;     -- Dedicated logic registers            ; 4718      ;
+;     -- I/O registers                        ; 0         ;
+;                                             ;           ;
+; I/O pins                                    ; 292       ;
+; Total memory bits                           ; 2048      ;
+;                                             ;           ;
+; Embedded Multiplier 9-bit elements          ; 0         ;
+;                                             ;           ;
+; Maximum fan-out node                        ; clk~input ;
+; Maximum fan-out                             ; 4782      ;
+; Total fan-out                               ; 43542     ;
+; Average fan-out                             ; 3.37      ;
++---------------------------------------------+-----------+
+
+
++----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+; Analysis & Synthesis Resource Utilization by Entity                                                                                                                                                                                                                                                                              ;
++-------------------------------------------------+---------------------+---------------------------+-------------+--------------+---------+-----------+------+--------------+--------------------------------------------------------------------------------------------------------------------+-----------------+--------------+
+; Compilation Hierarchy Node                      ; Combinational ALUTs ; Dedicated Logic Registers ; Memory Bits ; DSP Elements ; DSP 9x9 ; DSP 18x18 ; Pins ; Virtual Pins ; Full Hierarchy Name                                                                                                ; Entity Name     ; Library Name ;
++-------------------------------------------------+---------------------+---------------------------+-------------+--------------+---------+-----------+------+--------------+--------------------------------------------------------------------------------------------------------------------+-----------------+--------------+
+; |pl_riscv_cpu                                   ; 7573 (68)           ; 4718 (0)                  ; 2048        ; 0            ; 0       ; 0         ; 292  ; 0            ; |pl_riscv_cpu                                                                                                      ; pl_riscv_cpu    ; work         ;
+;    |data_mem:datamem|                           ; 3786 (3786)         ; 4096 (4096)               ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |pl_riscv_cpu|data_mem:datamem                                                                                     ; data_mem        ; work         ;
+;    |instr_mem:instrmem|                         ; 1826 (1826)         ; 0 (0)                     ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |pl_riscv_cpu|instr_mem:instrmem                                                                                   ; instr_mem       ; work         ;
+;    |riscv_cpu:rvcpu|                            ; 1893 (0)            ; 622 (0)                   ; 2048        ; 0            ; 0       ; 0         ; 0    ; 0            ; |pl_riscv_cpu|riscv_cpu:rvcpu                                                                                      ; riscv_cpu       ; work         ;
+;       |datapath:dp|                             ; 1893 (157)          ; 622 (0)                   ; 2048        ; 0            ; 0       ; 0         ; 0    ; 0            ; |pl_riscv_cpu|riscv_cpu:rvcpu|datapath:dp                                                                          ; datapath        ; work         ;
+;          |adder:pcadd4|                         ; 30 (30)             ; 0 (0)                     ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |pl_riscv_cpu|riscv_cpu:rvcpu|datapath:dp|adder:pcadd4                                                             ; adder           ; work         ;
+;          |alu:alu|                              ; 653 (653)           ; 0 (0)                     ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |pl_riscv_cpu|riscv_cpu:rvcpu|datapath:dp|alu:alu                                                                  ; alu             ; work         ;
+;          |controller:ctrl|                      ; 23 (0)              ; 0 (0)                     ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |pl_riscv_cpu|riscv_cpu:rvcpu|datapath:dp|controller:ctrl                                                          ; controller      ; work         ;
+;             |alu_decoder:ad|                    ; 8 (8)               ; 0 (0)                     ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |pl_riscv_cpu|riscv_cpu:rvcpu|datapath:dp|controller:ctrl|alu_decoder:ad                                           ; alu_decoder     ; work         ;
+;             |main_decoder:md|                   ; 15 (15)             ; 0 (0)                     ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |pl_riscv_cpu|riscv_cpu:rvcpu|datapath:dp|controller:ctrl|main_decoder:md                                          ; main_decoder    ; work         ;
+;          |hazard_unit:hu|                       ; 28 (28)             ; 0 (0)                     ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |pl_riscv_cpu|riscv_cpu:rvcpu|datapath:dp|hazard_unit:hu                                                           ; hazard_unit     ; work         ;
+;          |mux2:srcb_mux|                        ; 34 (34)             ; 0 (0)                     ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |pl_riscv_cpu|riscv_cpu:rvcpu|datapath:dp|mux2:srcb_mux                                                            ; mux2            ; work         ;
+;          |mux3:forward_a|                       ; 95 (95)             ; 0 (0)                     ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |pl_riscv_cpu|riscv_cpu:rvcpu|datapath:dp|mux3:forward_a                                                           ; mux3            ; work         ;
+;          |mux3:forward_b|                       ; 95 (95)             ; 0 (0)                     ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |pl_riscv_cpu|riscv_cpu:rvcpu|datapath:dp|mux3:forward_b                                                           ; mux3            ; work         ;
+;          |mux4:resultmux|                       ; 64 (64)             ; 0 (0)                     ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |pl_riscv_cpu|riscv_cpu:rvcpu|datapath:dp|mux4:resultmux                                                           ; mux4            ; work         ;
+;          |pl_reg_de:plde|                       ; 199 (199)           ; 189 (189)                 ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |pl_riscv_cpu|riscv_cpu:rvcpu|datapath:dp|pl_reg_de:plde                                                           ; pl_reg_de       ; work         ;
+;          |pl_reg_em:plem|                       ; 140 (140)           ; 140 (140)                 ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |pl_riscv_cpu|riscv_cpu:rvcpu|datapath:dp|pl_reg_em:plem                                                           ; pl_reg_em       ; work         ;
+;          |pl_reg_fd:plfd|                       ; 171 (171)           ; 93 (93)                   ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |pl_riscv_cpu|riscv_cpu:rvcpu|datapath:dp|pl_reg_fd:plfd                                                           ; pl_reg_fd       ; work         ;
+;          |pl_reg_mw:plmw|                       ; 168 (168)           ; 168 (168)                 ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |pl_riscv_cpu|riscv_cpu:rvcpu|datapath:dp|pl_reg_mw:plmw                                                           ; pl_reg_mw       ; work         ;
+;          |reg_file:rf|                          ; 2 (2)               ; 0 (0)                     ; 2048        ; 0            ; 0       ; 0         ; 0    ; 0            ; |pl_riscv_cpu|riscv_cpu:rvcpu|datapath:dp|reg_file:rf                                                              ; reg_file        ; work         ;
+;             |altsyncram:reg_file_arr_rtl_0|     ; 0 (0)               ; 0 (0)                     ; 1024        ; 0            ; 0       ; 0         ; 0    ; 0            ; |pl_riscv_cpu|riscv_cpu:rvcpu|datapath:dp|reg_file:rf|altsyncram:reg_file_arr_rtl_0                                ; altsyncram      ; work         ;
+;                |altsyncram_84i1:auto_generated| ; 0 (0)               ; 0 (0)                     ; 1024        ; 0            ; 0       ; 0         ; 0    ; 0            ; |pl_riscv_cpu|riscv_cpu:rvcpu|datapath:dp|reg_file:rf|altsyncram:reg_file_arr_rtl_0|altsyncram_84i1:auto_generated ; altsyncram_84i1 ; work         ;
+;             |altsyncram:reg_file_arr_rtl_1|     ; 0 (0)               ; 0 (0)                     ; 1024        ; 0            ; 0       ; 0         ; 0    ; 0            ; |pl_riscv_cpu|riscv_cpu:rvcpu|datapath:dp|reg_file:rf|altsyncram:reg_file_arr_rtl_1                                ; altsyncram      ; work         ;
+;                |altsyncram_84i1:auto_generated| ; 0 (0)               ; 0 (0)                     ; 1024        ; 0            ; 0       ; 0         ; 0    ; 0            ; |pl_riscv_cpu|riscv_cpu:rvcpu|datapath:dp|reg_file:rf|altsyncram:reg_file_arr_rtl_1|altsyncram_84i1:auto_generated ; altsyncram_84i1 ; work         ;
+;          |reset_ff:pcreg|                       ; 34 (34)             ; 32 (32)                   ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |pl_riscv_cpu|riscv_cpu:rvcpu|datapath:dp|reset_ff:pcreg                                                           ; reset_ff        ; work         ;
++-------------------------------------------------+---------------------+---------------------------+-------------+--------------+---------+-----------+------+--------------+--------------------------------------------------------------------------------------------------------------------+-----------------+--------------+
+Note: For table entries with two numbers listed, the numbers in parentheses indicate the number of resources of the given type used by the specific entity alone. The numbers listed outside of parentheses indicate the total resources of the given type used by the specific entity and all of its sub-entities in the hierarchy.
+
+
++---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+; Analysis & Synthesis RAM Summary                                                                                                                                                                                                                              ;
++-----------------------------------------------------------------------------------------------------------------+------+------------------+--------------+--------------+--------------+--------------+------+------------------------------------------------+
+; Name                                                                                                            ; Type ; Mode             ; Port A Depth ; Port A Width ; Port B Depth ; Port B Width ; Size ; MIF                                            ;
++-----------------------------------------------------------------------------------------------------------------+------+------------------+--------------+--------------+--------------+--------------+------+------------------------------------------------+
+; riscv_cpu:rvcpu|datapath:dp|reg_file:rf|altsyncram:reg_file_arr_rtl_0|altsyncram_84i1:auto_generated|ALTSYNCRAM ; AUTO ; Simple Dual Port ; 32           ; 32           ; 32           ; 32           ; 1024 ; db/pl_riscv_cpu.ram0_reg_file_c5668544.hdl.mif ;
+; riscv_cpu:rvcpu|datapath:dp|reg_file:rf|altsyncram:reg_file_arr_rtl_1|altsyncram_84i1:auto_generated|ALTSYNCRAM ; AUTO ; Simple Dual Port ; 32           ; 32           ; 32           ; 32           ; 1024 ; db/pl_riscv_cpu.ram0_reg_file_c5668544.hdl.mif ;
++-----------------------------------------------------------------------------------------------------------------+------+------------------+--------------+--------------+--------------+--------------+------+------------------------------------------------+
+
+
++---------------------------------------------------------------------------------------------------------------------------+
+; Registers Removed During Synthesis                                                                                        ;
++--------------------------------------------------------+------------------------------------------------------------------+
+; Register name                                          ; Reason for Removal                                               ;
++--------------------------------------------------------+------------------------------------------------------------------+
+; riscv_cpu:rvcpu|datapath:dp|pl_reg_de:plde|PCPlus4E[0] ; Merged with riscv_cpu:rvcpu|datapath:dp|pl_reg_de:plde|PCE[0]    ;
+; riscv_cpu:rvcpu|datapath:dp|pl_reg_de:plde|PCPlus4E[1] ; Merged with riscv_cpu:rvcpu|datapath:dp|pl_reg_de:plde|PCE[1]    ;
+; riscv_cpu:rvcpu|datapath:dp|pl_reg_fd:plfd|PCPlus4D[0] ; Merged with riscv_cpu:rvcpu|datapath:dp|pl_reg_fd:plfd|PCD[0]    ;
+; riscv_cpu:rvcpu|datapath:dp|pl_reg_fd:plfd|PCPlus4D[1] ; Merged with riscv_cpu:rvcpu|datapath:dp|pl_reg_fd:plfd|PCD[1]    ;
+; riscv_cpu:rvcpu|datapath:dp|pl_reg_fd:plfd|InstrD[1]   ; Merged with riscv_cpu:rvcpu|datapath:dp|pl_reg_fd:plfd|InstrD[0] ;
+; Total Number of Removed Registers = 5                  ;                                                                  ;
++--------------------------------------------------------+------------------------------------------------------------------+
+
+
++------------------------------------------------------+
+; General Register Statistics                          ;
++----------------------------------------------+-------+
+; Statistic                                    ; Value ;
++----------------------------------------------+-------+
+; Total registers                              ; 4718  ;
+; Number of registers using Synchronous Clear  ; 90    ;
+; Number of registers using Synchronous Load   ; 30    ;
+; Number of registers using Asynchronous Clear ; 0     ;
+; Number of registers using Asynchronous Load  ; 0     ;
+; Number of registers using Clock Enable       ; 4211  ;
+; Number of registers using Preset             ; 0     ;
++----------------------------------------------+-------+
+
+
++------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+; Multiplexer Restructuring Statistics (Restructuring Performed)                                                                                                                     ;
++--------------------+-----------+---------------+----------------------+------------------------+------------+----------------------------------------------------------------------+
+; Multiplexer Inputs ; Bus Width ; Baseline Area ; Area if Restructured ; Saving if Restructured ; Registered ; Example Multiplexer Output                                           ;
++--------------------+-----------+---------------+----------------------+------------------------+------------+----------------------------------------------------------------------+
+; 3:1                ; 32 bits   ; 64 LEs        ; 64 LEs               ; 0 LEs                  ; Yes        ; |pl_riscv_cpu|riscv_cpu:rvcpu|datapath:dp|pl_reg_em:plem|UResultM[5] ;
+; 3:1                ; 93 bits   ; 186 LEs       ; 93 LEs               ; 93 LEs                 ; Yes        ; |pl_riscv_cpu|riscv_cpu:rvcpu|datapath:dp|pl_reg_de:plde|RegWriteE   ;
+; 3:1                ; 84 bits   ; 168 LEs       ; 84 LEs               ; 84 LEs                 ; Yes        ; |pl_riscv_cpu|riscv_cpu:rvcpu|datapath:dp|pl_reg_fd:plfd|InstrD[31]  ;
+; 4:1                ; 32 bits   ; 64 LEs        ; 32 LEs               ; 32 LEs                 ; Yes        ; |pl_riscv_cpu|riscv_cpu:rvcpu|datapath:dp|pl_reg_de:plde|RD2E[29]    ;
+; 4:1                ; 32 bits   ; 64 LEs        ; 32 LEs               ; 32 LEs                 ; Yes        ; |pl_riscv_cpu|riscv_cpu:rvcpu|datapath:dp|pl_reg_de:plde|RD1E[12]    ;
+; 4:1                ; 6 bits    ; 12 LEs        ; 6 LEs                ; 6 LEs                  ; Yes        ; |pl_riscv_cpu|riscv_cpu:rvcpu|datapath:dp|pl_reg_de:plde|ImmExtE[8]  ;
+; 4:1                ; 11 bits   ; 22 LEs        ; 22 LEs               ; 0 LEs                  ; Yes        ; |pl_riscv_cpu|riscv_cpu:rvcpu|datapath:dp|pl_reg_de:plde|ImmExtE[26] ;
+; 4:1                ; 8 bits    ; 16 LEs        ; 16 LEs               ; 0 LEs                  ; Yes        ; |pl_riscv_cpu|riscv_cpu:rvcpu|datapath:dp|pl_reg_de:plde|ImmExtE[15] ;
+; 5:1                ; 30 bits   ; 90 LEs        ; 60 LEs               ; 30 LEs                 ; Yes        ; |pl_riscv_cpu|riscv_cpu:rvcpu|datapath:dp|reset_ff:pcreg|q[22]       ;
+; 5:1                ; 4 bits    ; 12 LEs        ; 8 LEs                ; 4 LEs                  ; Yes        ; |pl_riscv_cpu|riscv_cpu:rvcpu|datapath:dp|pl_reg_de:plde|ImmExtE[3]  ;
+; 9:1                ; 8 bits    ; 48 LEs        ; 0 LEs                ; 48 LEs                 ; Yes        ; |pl_riscv_cpu|data_mem:datamem|data_ram[127][0]                      ;
+; 9:1                ; 8 bits    ; 48 LEs        ; 0 LEs                ; 48 LEs                 ; Yes        ; |pl_riscv_cpu|data_mem:datamem|data_ram[126][6]                      ;
+; 9:1                ; 8 bits    ; 48 LEs        ; 0 LEs                ; 48 LEs                 ; Yes        ; |pl_riscv_cpu|data_mem:datamem|data_ram[125][0]                      ;
+; 9:1                ; 8 bits    ; 48 LEs        ; 0 LEs                ; 48 LEs                 ; Yes        ; |pl_riscv_cpu|data_mem:datamem|data_ram[124][6]                      ;
+; 9:1                ; 8 bits    ; 48 LEs        ; 0 LEs                ; 48 LEs                 ; Yes        ; |pl_riscv_cpu|data_mem:datamem|data_ram[123][0]                      ;
+; 9:1                ; 8 bits    ; 48 LEs        ; 0 LEs                ; 48 LEs                 ; Yes        ; |pl_riscv_cpu|data_mem:datamem|data_ram[122][0]                      ;
+; 9:1                ; 8 bits    ; 48 LEs        ; 0 LEs                ; 48 LEs                 ; Yes        ; |pl_riscv_cpu|data_mem:datamem|data_ram[121][2]                      ;
+; 9:1                ; 8 bits    ; 48 LEs        ; 0 LEs                ; 48 LEs                 ; Yes        ; |pl_riscv_cpu|data_mem:datamem|data_ram[120][1]                      ;
+; 9:1                ; 8 bits    ; 48 LEs        ; 0 LEs                ; 48 LEs                 ; Yes        ; |pl_riscv_cpu|data_mem:datamem|data_ram[119][7]                      ;
+; 9:1                ; 8 bits    ; 48 LEs        ; 0 LEs                ; 48 LEs                 ; Yes        ; |pl_riscv_cpu|data_mem:datamem|data_ram[118][7]                      ;
+; 9:1                ; 8 bits    ; 48 LEs        ; 0 LEs                ; 48 LEs                 ; Yes        ; |pl_riscv_cpu|data_mem:datamem|data_ram[117][1]                      ;
+; 9:1                ; 8 bits    ; 48 LEs        ; 0 LEs                ; 48 LEs                 ; Yes        ; |pl_riscv_cpu|data_mem:datamem|data_ram[116][7]                      ;
+; 9:1                ; 8 bits    ; 48 LEs        ; 0 LEs                ; 48 LEs                 ; Yes        ; |pl_riscv_cpu|data_mem:datamem|data_ram[115][7]                      ;
+; 9:1                ; 8 bits    ; 48 LEs        ; 0 LEs                ; 48 LEs                 ; Yes        ; |pl_riscv_cpu|data_mem:datamem|data_ram[114][4]                      ;
+; 9:1                ; 8 bits    ; 48 LEs        ; 0 LEs                ; 48 LEs                 ; Yes        ; |pl_riscv_cpu|data_mem:datamem|data_ram[113][3]                      ;
+; 9:1                ; 8 bits    ; 48 LEs        ; 0 LEs                ; 48 LEs                 ; Yes        ; |pl_riscv_cpu|data_mem:datamem|data_ram[112][6]                      ;
+; 9:1                ; 8 bits    ; 48 LEs        ; 0 LEs                ; 48 LEs                 ; Yes        ; |pl_riscv_cpu|data_mem:datamem|data_ram[111][6]                      ;
+; 9:1                ; 8 bits    ; 48 LEs        ; 0 LEs                ; 48 LEs                 ; Yes        ; |pl_riscv_cpu|data_mem:datamem|data_ram[110][4]                      ;
+; 9:1                ; 8 bits    ; 48 LEs        ; 0 LEs                ; 48 LEs                 ; Yes        ; |pl_riscv_cpu|data_mem:datamem|data_ram[109][6]                      ;
+; 9:1                ; 8 bits    ; 48 LEs        ; 0 LEs                ; 48 LEs                 ; Yes        ; |pl_riscv_cpu|data_mem:datamem|data_ram[108][7]                      ;
+; 9:1                ; 8 bits    ; 48 LEs        ; 0 LEs                ; 48 LEs                 ; Yes        ; |pl_riscv_cpu|data_mem:datamem|data_ram[107][0]                      ;
+; 9:1                ; 8 bits    ; 48 LEs        ; 0 LEs                ; 48 LEs                 ; Yes        ; |pl_riscv_cpu|data_mem:datamem|data_ram[106][3]                      ;
+; 9:1                ; 8 bits    ; 48 LEs        ; 0 LEs                ; 48 LEs                 ; Yes        ; |pl_riscv_cpu|data_mem:datamem|data_ram[105][6]                      ;
+; 9:1                ; 8 bits    ; 48 LEs        ; 0 LEs                ; 48 LEs                 ; Yes        ; |pl_riscv_cpu|data_mem:datamem|data_ram[104][2]                      ;
+; 9:1                ; 8 bits    ; 48 LEs        ; 0 LEs                ; 48 LEs                 ; Yes        ; |pl_riscv_cpu|data_mem:datamem|data_ram[103][2]                      ;
+; 9:1                ; 8 bits    ; 48 LEs        ; 0 LEs                ; 48 LEs                 ; Yes        ; |pl_riscv_cpu|data_mem:datamem|data_ram[102][4]                      ;
+; 9:1                ; 8 bits    ; 48 LEs        ; 0 LEs                ; 48 LEs                 ; Yes        ; |pl_riscv_cpu|data_mem:datamem|data_ram[101][7]                      ;
+; 9:1                ; 8 bits    ; 48 LEs        ; 0 LEs                ; 48 LEs                 ; Yes        ; |pl_riscv_cpu|data_mem:datamem|data_ram[100][3]                      ;
+; 9:1                ; 8 bits    ; 48 LEs        ; 0 LEs                ; 48 LEs                 ; Yes        ; |pl_riscv_cpu|data_mem:datamem|data_ram[99][4]                       ;
+; 9:1                ; 8 bits    ; 48 LEs        ; 0 LEs                ; 48 LEs                 ; Yes        ; |pl_riscv_cpu|data_mem:datamem|data_ram[98][0]                       ;
+; 9:1                ; 8 bits    ; 48 LEs        ; 0 LEs                ; 48 LEs                 ; Yes        ; |pl_riscv_cpu|data_mem:datamem|data_ram[97][7]                       ;
+; 9:1                ; 8 bits    ; 48 LEs        ; 0 LEs                ; 48 LEs                 ; Yes        ; |pl_riscv_cpu|data_mem:datamem|data_ram[96][6]                       ;
+; 9:1                ; 8 bits    ; 48 LEs        ; 0 LEs                ; 48 LEs                 ; Yes        ; |pl_riscv_cpu|data_mem:datamem|data_ram[95][1]                       ;
+; 9:1                ; 8 bits    ; 48 LEs        ; 0 LEs                ; 48 LEs                 ; Yes        ; |pl_riscv_cpu|data_mem:datamem|data_ram[94][1]                       ;
+; 9:1                ; 8 bits    ; 48 LEs        ; 0 LEs                ; 48 LEs                 ; Yes        ; |pl_riscv_cpu|data_mem:datamem|data_ram[93][1]                       ;
+; 9:1                ; 8 bits    ; 48 LEs        ; 0 LEs                ; 48 LEs                 ; Yes        ; |pl_riscv_cpu|data_mem:datamem|data_ram[92][3]                       ;
+; 9:1                ; 8 bits    ; 48 LEs        ; 0 LEs                ; 48 LEs                 ; Yes        ; |pl_riscv_cpu|data_mem:datamem|data_ram[91][7]                       ;
+; 9:1                ; 8 bits    ; 48 LEs        ; 0 LEs                ; 48 LEs                 ; Yes        ; |pl_riscv_cpu|data_mem:datamem|data_ram[90][1]                       ;
+; 9:1                ; 8 bits    ; 48 LEs        ; 0 LEs                ; 48 LEs                 ; Yes        ; |pl_riscv_cpu|data_mem:datamem|data_ram[89][4]                       ;
+; 9:1                ; 8 bits    ; 48 LEs        ; 0 LEs                ; 48 LEs                 ; Yes        ; |pl_riscv_cpu|data_mem:datamem|data_ram[88][1]                       ;
+; 9:1                ; 8 bits    ; 48 LEs        ; 0 LEs                ; 48 LEs                 ; Yes        ; |pl_riscv_cpu|data_mem:datamem|data_ram[87][7]                       ;
+; 9:1                ; 8 bits    ; 48 LEs        ; 0 LEs                ; 48 LEs                 ; Yes        ; |pl_riscv_cpu|data_mem:datamem|data_ram[86][5]                       ;
+; 9:1                ; 8 bits    ; 48 LEs        ; 0 LEs                ; 48 LEs                 ; Yes        ; |pl_riscv_cpu|data_mem:datamem|data_ram[85][6]                       ;
+; 9:1                ; 8 bits    ; 48 LEs        ; 0 LEs                ; 48 LEs                 ; Yes        ; |pl_riscv_cpu|data_mem:datamem|data_ram[84][7]                       ;
+; 9:1                ; 8 bits    ; 48 LEs        ; 0 LEs                ; 48 LEs                 ; Yes        ; |pl_riscv_cpu|data_mem:datamem|data_ram[83][2]                       ;
+; 9:1                ; 8 bits    ; 48 LEs        ; 0 LEs                ; 48 LEs                 ; Yes        ; |pl_riscv_cpu|data_mem:datamem|data_ram[82][6]                       ;
+; 9:1                ; 8 bits    ; 48 LEs        ; 0 LEs                ; 48 LEs                 ; Yes        ; |pl_riscv_cpu|data_mem:datamem|data_ram[81][6]                       ;
+; 9:1                ; 8 bits    ; 48 LEs        ; 0 LEs                ; 48 LEs                 ; Yes        ; |pl_riscv_cpu|data_mem:datamem|data_ram[80][7]                       ;
+; 9:1                ; 8 bits    ; 48 LEs        ; 0 LEs                ; 48 LEs                 ; Yes        ; |pl_riscv_cpu|data_mem:datamem|data_ram[79][6]                       ;
+; 9:1                ; 8 bits    ; 48 LEs        ; 0 LEs                ; 48 LEs                 ; Yes        ; |pl_riscv_cpu|data_mem:datamem|data_ram[78][6]                       ;
+; 9:1                ; 8 bits    ; 48 LEs        ; 0 LEs                ; 48 LEs                 ; Yes        ; |pl_riscv_cpu|data_mem:datamem|data_ram[77][6]                       ;
+; 9:1                ; 8 bits    ; 48 LEs        ; 0 LEs                ; 48 LEs                 ; Yes        ; |pl_riscv_cpu|data_mem:datamem|data_ram[76][6]                       ;
+; 9:1                ; 8 bits    ; 48 LEs        ; 0 LEs                ; 48 LEs                 ; Yes        ; |pl_riscv_cpu|data_mem:datamem|data_ram[75][1]                       ;
+; 9:1                ; 8 bits    ; 48 LEs        ; 0 LEs                ; 48 LEs                 ; Yes        ; |pl_riscv_cpu|data_mem:datamem|data_ram[74][7]                       ;
+; 9:1                ; 8 bits    ; 48 LEs        ; 0 LEs                ; 48 LEs                 ; Yes        ; |pl_riscv_cpu|data_mem:datamem|data_ram[73][3]                       ;
+; 9:1                ; 8 bits    ; 48 LEs        ; 0 LEs                ; 48 LEs                 ; Yes        ; |pl_riscv_cpu|data_mem:datamem|data_ram[72][4]                       ;
+; 9:1                ; 8 bits    ; 48 LEs        ; 0 LEs                ; 48 LEs                 ; Yes        ; |pl_riscv_cpu|data_mem:datamem|data_ram[71][0]                       ;
+; 9:1                ; 8 bits    ; 48 LEs        ; 0 LEs                ; 48 LEs                 ; Yes        ; |pl_riscv_cpu|data_mem:datamem|data_ram[70][4]                       ;
+; 9:1                ; 8 bits    ; 48 LEs        ; 0 LEs                ; 48 LEs                 ; Yes        ; |pl_riscv_cpu|data_mem:datamem|data_ram[69][4]                       ;
+; 9:1                ; 8 bits    ; 48 LEs        ; 0 LEs                ; 48 LEs                 ; Yes        ; |pl_riscv_cpu|data_mem:datamem|data_ram[68][4]                       ;
+; 9:1                ; 8 bits    ; 48 LEs        ; 0 LEs                ; 48 LEs                 ; Yes        ; |pl_riscv_cpu|data_mem:datamem|data_ram[67][4]                       ;
+; 9:1                ; 8 bits    ; 48 LEs        ; 0 LEs                ; 48 LEs                 ; Yes        ; |pl_riscv_cpu|data_mem:datamem|data_ram[66][3]                       ;
+; 9:1                ; 8 bits    ; 48 LEs        ; 0 LEs                ; 48 LEs                 ; Yes        ; |pl_riscv_cpu|data_mem:datamem|data_ram[65][7]                       ;
+; 9:1                ; 8 bits    ; 48 LEs        ; 0 LEs                ; 48 LEs                 ; Yes        ; |pl_riscv_cpu|data_mem:datamem|data_ram[64][5]                       ;
+; 9:1                ; 8 bits    ; 48 LEs        ; 0 LEs                ; 48 LEs                 ; Yes        ; |pl_riscv_cpu|data_mem:datamem|data_ram[63][5]                       ;
+; 9:1                ; 8 bits    ; 48 LEs        ; 0 LEs                ; 48 LEs                 ; Yes        ; |pl_riscv_cpu|data_mem:datamem|data_ram[62][3]                       ;
+; 9:1                ; 8 bits    ; 48 LEs        ; 0 LEs                ; 48 LEs                 ; Yes        ; |pl_riscv_cpu|data_mem:datamem|data_ram[61][6]                       ;
+; 9:1                ; 8 bits    ; 48 LEs        ; 0 LEs                ; 48 LEs                 ; Yes        ; |pl_riscv_cpu|data_mem:datamem|data_ram[60][1]                       ;
+; 9:1                ; 8 bits    ; 48 LEs        ; 0 LEs                ; 48 LEs                 ; Yes        ; |pl_riscv_cpu|data_mem:datamem|data_ram[59][6]                       ;
+; 9:1                ; 8 bits    ; 48 LEs        ; 0 LEs                ; 48 LEs                 ; Yes        ; |pl_riscv_cpu|data_mem:datamem|data_ram[58][4]                       ;
+; 9:1                ; 8 bits    ; 48 LEs        ; 0 LEs                ; 48 LEs                 ; Yes        ; |pl_riscv_cpu|data_mem:datamem|data_ram[57][0]                       ;
+; 9:1                ; 8 bits    ; 48 LEs        ; 0 LEs                ; 48 LEs                 ; Yes        ; |pl_riscv_cpu|data_mem:datamem|data_ram[56][1]                       ;
+; 9:1                ; 8 bits    ; 48 LEs        ; 0 LEs                ; 48 LEs                 ; Yes        ; |pl_riscv_cpu|data_mem:datamem|data_ram[55][7]                       ;
+; 9:1                ; 8 bits    ; 48 LEs        ; 0 LEs                ; 48 LEs                 ; Yes        ; |pl_riscv_cpu|data_mem:datamem|data_ram[54][0]                       ;
+; 9:1                ; 8 bits    ; 48 LEs        ; 0 LEs                ; 48 LEs                 ; Yes        ; |pl_riscv_cpu|data_mem:datamem|data_ram[53][5]                       ;
+; 9:1                ; 8 bits    ; 48 LEs        ; 0 LEs                ; 48 LEs                 ; Yes        ; |pl_riscv_cpu|data_mem:datamem|data_ram[52][4]                       ;
+; 9:1                ; 8 bits    ; 48 LEs        ; 0 LEs                ; 48 LEs                 ; Yes        ; |pl_riscv_cpu|data_mem:datamem|data_ram[51][1]                       ;
+; 9:1                ; 8 bits    ; 48 LEs        ; 0 LEs                ; 48 LEs                 ; Yes        ; |pl_riscv_cpu|data_mem:datamem|data_ram[50][7]                       ;
+; 9:1                ; 8 bits    ; 48 LEs        ; 0 LEs                ; 48 LEs                 ; Yes        ; |pl_riscv_cpu|data_mem:datamem|data_ram[49][4]                       ;
+; 9:1                ; 8 bits    ; 48 LEs        ; 0 LEs                ; 48 LEs                 ; Yes        ; |pl_riscv_cpu|data_mem:datamem|data_ram[48][6]                       ;
+; 9:1                ; 8 bits    ; 48 LEs        ; 0 LEs                ; 48 LEs                 ; Yes        ; |pl_riscv_cpu|data_mem:datamem|data_ram[47][5]                       ;
+; 9:1                ; 8 bits    ; 48 LEs        ; 0 LEs                ; 48 LEs                 ; Yes        ; |pl_riscv_cpu|data_mem:datamem|data_ram[46][7]                       ;
+; 9:1                ; 8 bits    ; 48 LEs        ; 0 LEs                ; 48 LEs                 ; Yes        ; |pl_riscv_cpu|data_mem:datamem|data_ram[45][6]                       ;
+; 9:1                ; 8 bits    ; 48 LEs        ; 0 LEs                ; 48 LEs                 ; Yes        ; |pl_riscv_cpu|data_mem:datamem|data_ram[44][1]                       ;
+; 9:1                ; 8 bits    ; 48 LEs        ; 0 LEs                ; 48 LEs                 ; Yes        ; |pl_riscv_cpu|data_mem:datamem|data_ram[43][7]                       ;
+; 9:1                ; 8 bits    ; 48 LEs        ; 0 LEs                ; 48 LEs                 ; Yes        ; |pl_riscv_cpu|data_mem:datamem|data_ram[42][1]                       ;
+; 9:1                ; 8 bits    ; 48 LEs        ; 0 LEs                ; 48 LEs                 ; Yes        ; |pl_riscv_cpu|data_mem:datamem|data_ram[41][2]                       ;
+; 9:1                ; 8 bits    ; 48 LEs        ; 0 LEs                ; 48 LEs                 ; Yes        ; |pl_riscv_cpu|data_mem:datamem|data_ram[40][7]                       ;
+; 9:1                ; 8 bits    ; 48 LEs        ; 0 LEs                ; 48 LEs                 ; Yes        ; |pl_riscv_cpu|data_mem:datamem|data_ram[39][1]                       ;
+; 9:1                ; 8 bits    ; 48 LEs        ; 0 LEs                ; 48 LEs                 ; Yes        ; |pl_riscv_cpu|data_mem:datamem|data_ram[38][1]                       ;
+; 9:1                ; 8 bits    ; 48 LEs        ; 0 LEs                ; 48 LEs                 ; Yes        ; |pl_riscv_cpu|data_mem:datamem|data_ram[37][1]                       ;
+; 9:1                ; 8 bits    ; 48 LEs        ; 0 LEs                ; 48 LEs                 ; Yes        ; |pl_riscv_cpu|data_mem:datamem|data_ram[36][1]                       ;
+; 9:1                ; 8 bits    ; 48 LEs        ; 0 LEs                ; 48 LEs                 ; Yes        ; |pl_riscv_cpu|data_mem:datamem|data_ram[35][7]                       ;
+; 9:1                ; 8 bits    ; 48 LEs        ; 0 LEs                ; 48 LEs                 ; Yes        ; |pl_riscv_cpu|data_mem:datamem|data_ram[34][1]                       ;
+; 9:1                ; 8 bits    ; 48 LEs        ; 0 LEs                ; 48 LEs                 ; Yes        ; |pl_riscv_cpu|data_mem:datamem|data_ram[33][1]                       ;
+; 9:1                ; 8 bits    ; 48 LEs        ; 0 LEs                ; 48 LEs                 ; Yes        ; |pl_riscv_cpu|data_mem:datamem|data_ram[32][3]                       ;
+; 9:1                ; 8 bits    ; 48 LEs        ; 0 LEs                ; 48 LEs                 ; Yes        ; |pl_riscv_cpu|data_mem:datamem|data_ram[31][3]                       ;
+; 9:1                ; 8 bits    ; 48 LEs        ; 0 LEs                ; 48 LEs                 ; Yes        ; |pl_riscv_cpu|data_mem:datamem|data_ram[30][3]                       ;
+; 9:1                ; 8 bits    ; 48 LEs        ; 0 LEs                ; 48 LEs                 ; Yes        ; |pl_riscv_cpu|data_mem:datamem|data_ram[29][6]                       ;
+; 9:1                ; 8 bits    ; 48 LEs        ; 0 LEs                ; 48 LEs                 ; Yes        ; |pl_riscv_cpu|data_mem:datamem|data_ram[28][7]                       ;
+; 9:1                ; 8 bits    ; 48 LEs        ; 0 LEs                ; 48 LEs                 ; Yes        ; |pl_riscv_cpu|data_mem:datamem|data_ram[27][6]                       ;
+; 9:1                ; 8 bits    ; 48 LEs        ; 0 LEs                ; 48 LEs                 ; Yes        ; |pl_riscv_cpu|data_mem:datamem|data_ram[26][7]                       ;
+; 9:1                ; 8 bits    ; 48 LEs        ; 0 LEs                ; 48 LEs                 ; Yes        ; |pl_riscv_cpu|data_mem:datamem|data_ram[25][1]                       ;
+; 9:1                ; 8 bits    ; 48 LEs        ; 0 LEs                ; 48 LEs                 ; Yes        ; |pl_riscv_cpu|data_mem:datamem|data_ram[24][0]                       ;
+; 9:1                ; 8 bits    ; 48 LEs        ; 0 LEs                ; 48 LEs                 ; Yes        ; |pl_riscv_cpu|data_mem:datamem|data_ram[23][7]                       ;
+; 9:1                ; 8 bits    ; 48 LEs        ; 0 LEs                ; 48 LEs                 ; Yes        ; |pl_riscv_cpu|data_mem:datamem|data_ram[22][7]                       ;
+; 9:1                ; 8 bits    ; 48 LEs        ; 0 LEs                ; 48 LEs                 ; Yes        ; |pl_riscv_cpu|data_mem:datamem|data_ram[21][2]                       ;
+; 9:1                ; 8 bits    ; 48 LEs        ; 0 LEs                ; 48 LEs                 ; Yes        ; |pl_riscv_cpu|data_mem:datamem|data_ram[20][2]                       ;
+; 9:1                ; 8 bits    ; 48 LEs        ; 0 LEs                ; 48 LEs                 ; Yes        ; |pl_riscv_cpu|data_mem:datamem|data_ram[19][1]                       ;
+; 9:1                ; 8 bits    ; 48 LEs        ; 0 LEs                ; 48 LEs                 ; Yes        ; |pl_riscv_cpu|data_mem:datamem|data_ram[18][5]                       ;
+; 9:1                ; 8 bits    ; 48 LEs        ; 0 LEs                ; 48 LEs                 ; Yes        ; |pl_riscv_cpu|data_mem:datamem|data_ram[17][6]                       ;
+; 9:1                ; 8 bits    ; 48 LEs        ; 0 LEs                ; 48 LEs                 ; Yes        ; |pl_riscv_cpu|data_mem:datamem|data_ram[16][6]                       ;
+; 9:1                ; 8 bits    ; 48 LEs        ; 0 LEs                ; 48 LEs                 ; Yes        ; |pl_riscv_cpu|data_mem:datamem|data_ram[15][6]                       ;
+; 9:1                ; 8 bits    ; 48 LEs        ; 0 LEs                ; 48 LEs                 ; Yes        ; |pl_riscv_cpu|data_mem:datamem|data_ram[14][6]                       ;
+; 9:1                ; 8 bits    ; 48 LEs        ; 0 LEs                ; 48 LEs                 ; Yes        ; |pl_riscv_cpu|data_mem:datamem|data_ram[13][4]                       ;
+; 9:1                ; 8 bits    ; 48 LEs        ; 0 LEs                ; 48 LEs                 ; Yes        ; |pl_riscv_cpu|data_mem:datamem|data_ram[12][4]                       ;
+; 9:1                ; 8 bits    ; 48 LEs        ; 0 LEs                ; 48 LEs                 ; Yes        ; |pl_riscv_cpu|data_mem:datamem|data_ram[11][4]                       ;
+; 9:1                ; 8 bits    ; 48 LEs        ; 0 LEs                ; 48 LEs                 ; Yes        ; |pl_riscv_cpu|data_mem:datamem|data_ram[10][3]                       ;
+; 9:1                ; 8 bits    ; 48 LEs        ; 0 LEs                ; 48 LEs                 ; Yes        ; |pl_riscv_cpu|data_mem:datamem|data_ram[9][3]                        ;
+; 9:1                ; 8 bits    ; 48 LEs        ; 0 LEs                ; 48 LEs                 ; Yes        ; |pl_riscv_cpu|data_mem:datamem|data_ram[8][7]                        ;
+; 9:1                ; 8 bits    ; 48 LEs        ; 0 LEs                ; 48 LEs                 ; Yes        ; |pl_riscv_cpu|data_mem:datamem|data_ram[7][7]                        ;
+; 9:1                ; 8 bits    ; 48 LEs        ; 0 LEs                ; 48 LEs                 ; Yes        ; |pl_riscv_cpu|data_mem:datamem|data_ram[6][7]                        ;
+; 9:1                ; 8 bits    ; 48 LEs        ; 0 LEs                ; 48 LEs                 ; Yes        ; |pl_riscv_cpu|data_mem:datamem|data_ram[5][7]                        ;
+; 9:1                ; 8 bits    ; 48 LEs        ; 0 LEs                ; 48 LEs                 ; Yes        ; |pl_riscv_cpu|data_mem:datamem|data_ram[4][7]                        ;
+; 9:1                ; 8 bits    ; 48 LEs        ; 0 LEs                ; 48 LEs                 ; Yes        ; |pl_riscv_cpu|data_mem:datamem|data_ram[3][7]                        ;
+; 9:1                ; 8 bits    ; 48 LEs        ; 0 LEs                ; 48 LEs                 ; Yes        ; |pl_riscv_cpu|data_mem:datamem|data_ram[2][7]                        ;
+; 9:1                ; 8 bits    ; 48 LEs        ; 0 LEs                ; 48 LEs                 ; Yes        ; |pl_riscv_cpu|data_mem:datamem|data_ram[1][7]                        ;
+; 9:1                ; 8 bits    ; 48 LEs        ; 0 LEs                ; 48 LEs                 ; Yes        ; |pl_riscv_cpu|data_mem:datamem|data_ram[0][7]                        ;
+; 10:1               ; 8 bits    ; 48 LEs        ; 8 LEs                ; 40 LEs                 ; Yes        ; |pl_riscv_cpu|data_mem:datamem|data_ram[0][13]                       ;
+; 10:1               ; 8 bits    ; 48 LEs        ; 8 LEs                ; 40 LEs                 ; Yes        ; |pl_riscv_cpu|data_mem:datamem|data_ram[1][10]                       ;
+; 10:1               ; 8 bits    ; 48 LEs        ; 8 LEs                ; 40 LEs                 ; Yes        ; |pl_riscv_cpu|data_mem:datamem|data_ram[2][8]                        ;
+; 10:1               ; 8 bits    ; 48 LEs        ; 8 LEs                ; 40 LEs                 ; Yes        ; |pl_riscv_cpu|data_mem:datamem|data_ram[3][15]                       ;
+; 10:1               ; 8 bits    ; 48 LEs        ; 8 LEs                ; 40 LEs                 ; Yes        ; |pl_riscv_cpu|data_mem:datamem|data_ram[4][12]                       ;
+; 10:1               ; 8 bits    ; 48 LEs        ; 8 LEs                ; 40 LEs                 ; Yes        ; |pl_riscv_cpu|data_mem:datamem|data_ram[5][15]                       ;
+; 10:1               ; 8 bits    ; 48 LEs        ; 8 LEs                ; 40 LEs                 ; Yes        ; |pl_riscv_cpu|data_mem:datamem|data_ram[6][10]                       ;
+; 10:1               ; 8 bits    ; 48 LEs        ; 8 LEs                ; 40 LEs                 ; Yes        ; |pl_riscv_cpu|data_mem:datamem|data_ram[7][8]                        ;
+; 10:1               ; 8 bits    ; 48 LEs        ; 8 LEs                ; 40 LEs                 ; Yes        ; |pl_riscv_cpu|data_mem:datamem|data_ram[8][13]                       ;
+; 10:1               ; 8 bits    ; 48 LEs        ; 8 LEs                ; 40 LEs                 ; Yes        ; |pl_riscv_cpu|data_mem:datamem|data_ram[9][9]                        ;
+; 10:1               ; 8 bits    ; 48 LEs        ; 8 LEs                ; 40 LEs                 ; Yes        ; |pl_riscv_cpu|data_mem:datamem|data_ram[10][12]                      ;
+; 10:1               ; 8 bits    ; 48 LEs        ; 8 LEs                ; 40 LEs                 ; Yes        ; |pl_riscv_cpu|data_mem:datamem|data_ram[11][10]                      ;
+; 10:1               ; 8 bits    ; 48 LEs        ; 8 LEs                ; 40 LEs                 ; Yes        ; |pl_riscv_cpu|data_mem:datamem|data_ram[12][15]                      ;
+; 10:1               ; 8 bits    ; 48 LEs        ; 8 LEs                ; 40 LEs                 ; Yes        ; |pl_riscv_cpu|data_mem:datamem|data_ram[13][10]                      ;
+; 10:1               ; 8 bits    ; 48 LEs        ; 8 LEs                ; 40 LEs                 ; Yes        ; |pl_riscv_cpu|data_mem:datamem|data_ram[14][13]                      ;
+; 10:1               ; 8 bits    ; 48 LEs        ; 8 LEs                ; 40 LEs                 ; Yes        ; |pl_riscv_cpu|data_mem:datamem|data_ram[15][8]                       ;
+; 10:1               ; 8 bits    ; 48 LEs        ; 8 LEs                ; 40 LEs                 ; Yes        ; |pl_riscv_cpu|data_mem:datamem|data_ram[16][11]                      ;
+; 10:1               ; 8 bits    ; 48 LEs        ; 8 LEs                ; 40 LEs                 ; Yes        ; |pl_riscv_cpu|data_mem:datamem|data_ram[17][8]                       ;
+; 10:1               ; 8 bits    ; 48 LEs        ; 8 LEs                ; 40 LEs                 ; Yes        ; |pl_riscv_cpu|data_mem:datamem|data_ram[18][8]                       ;
+; 10:1               ; 8 bits    ; 48 LEs        ; 8 LEs                ; 40 LEs                 ; Yes        ; |pl_riscv_cpu|data_mem:datamem|data_ram[19][13]                      ;
+; 10:1               ; 8 bits    ; 48 LEs        ; 8 LEs                ; 40 LEs                 ; Yes        ; |pl_riscv_cpu|data_mem:datamem|data_ram[20][10]                      ;
+; 10:1               ; 8 bits    ; 48 LEs        ; 8 LEs                ; 40 LEs                 ; Yes        ; |pl_riscv_cpu|data_mem:datamem|data_ram[21][15]                      ;
+; 10:1               ; 8 bits    ; 48 LEs        ; 8 LEs                ; 40 LEs                 ; Yes        ; |pl_riscv_cpu|data_mem:datamem|data_ram[22][11]                      ;
+; 10:1               ; 8 bits    ; 48 LEs        ; 8 LEs                ; 40 LEs                 ; Yes        ; |pl_riscv_cpu|data_mem:datamem|data_ram[23][12]                      ;
+; 10:1               ; 8 bits    ; 48 LEs        ; 8 LEs                ; 40 LEs                 ; Yes        ; |pl_riscv_cpu|data_mem:datamem|data_ram[24][9]                       ;
+; 10:1               ; 8 bits    ; 48 LEs        ; 8 LEs                ; 40 LEs                 ; Yes        ; |pl_riscv_cpu|data_mem:datamem|data_ram[25][11]                      ;
+; 10:1               ; 8 bits    ; 48 LEs        ; 8 LEs                ; 40 LEs                 ; Yes        ; |pl_riscv_cpu|data_mem:datamem|data_ram[26][12]                      ;
+; 10:1               ; 8 bits    ; 48 LEs        ; 8 LEs                ; 40 LEs                 ; Yes        ; |pl_riscv_cpu|data_mem:datamem|data_ram[27][11]                      ;
+; 10:1               ; 8 bits    ; 48 LEs        ; 8 LEs                ; 40 LEs                 ; Yes        ; |pl_riscv_cpu|data_mem:datamem|data_ram[28][8]                       ;
+; 10:1               ; 8 bits    ; 48 LEs        ; 8 LEs                ; 40 LEs                 ; Yes        ; |pl_riscv_cpu|data_mem:datamem|data_ram[29][9]                       ;
+; 10:1               ; 8 bits    ; 48 LEs        ; 8 LEs                ; 40 LEs                 ; Yes        ; |pl_riscv_cpu|data_mem:datamem|data_ram[30][13]                      ;
+; 10:1               ; 8 bits    ; 48 LEs        ; 8 LEs                ; 40 LEs                 ; Yes        ; |pl_riscv_cpu|data_mem:datamem|data_ram[31][12]                      ;
+; 10:1               ; 8 bits    ; 48 LEs        ; 8 LEs                ; 40 LEs                 ; Yes        ; |pl_riscv_cpu|data_mem:datamem|data_ram[32][10]                      ;
+; 10:1               ; 8 bits    ; 48 LEs        ; 8 LEs                ; 40 LEs                 ; Yes        ; |pl_riscv_cpu|data_mem:datamem|data_ram[33][11]                      ;
+; 10:1               ; 8 bits    ; 48 LEs        ; 8 LEs                ; 40 LEs                 ; Yes        ; |pl_riscv_cpu|data_mem:datamem|data_ram[34][11]                      ;
+; 10:1               ; 8 bits    ; 48 LEs        ; 8 LEs                ; 40 LEs                 ; Yes        ; |pl_riscv_cpu|data_mem:datamem|data_ram[35][11]                      ;
+; 10:1               ; 8 bits    ; 48 LEs        ; 8 LEs                ; 40 LEs                 ; Yes        ; |pl_riscv_cpu|data_mem:datamem|data_ram[36][14]                      ;
+; 10:1               ; 8 bits    ; 48 LEs        ; 8 LEs                ; 40 LEs                 ; Yes        ; |pl_riscv_cpu|data_mem:datamem|data_ram[37][10]                      ;
+; 10:1               ; 8 bits    ; 48 LEs        ; 8 LEs                ; 40 LEs                 ; Yes        ; |pl_riscv_cpu|data_mem:datamem|data_ram[38][11]                      ;
+; 10:1               ; 8 bits    ; 48 LEs        ; 8 LEs                ; 40 LEs                 ; Yes        ; |pl_riscv_cpu|data_mem:datamem|data_ram[39][11]                      ;
+; 10:1               ; 8 bits    ; 48 LEs        ; 8 LEs                ; 40 LEs                 ; Yes        ; |pl_riscv_cpu|data_mem:datamem|data_ram[40][11]                      ;
+; 10:1               ; 8 bits    ; 48 LEs        ; 8 LEs                ; 40 LEs                 ; Yes        ; |pl_riscv_cpu|data_mem:datamem|data_ram[41][11]                      ;
+; 10:1               ; 8 bits    ; 48 LEs        ; 8 LEs                ; 40 LEs                 ; Yes        ; |pl_riscv_cpu|data_mem:datamem|data_ram[42][11]                      ;
+; 10:1               ; 8 bits    ; 48 LEs        ; 8 LEs                ; 40 LEs                 ; Yes        ; |pl_riscv_cpu|data_mem:datamem|data_ram[43][11]                      ;
+; 10:1               ; 8 bits    ; 48 LEs        ; 8 LEs                ; 40 LEs                 ; Yes        ; |pl_riscv_cpu|data_mem:datamem|data_ram[44][11]                      ;
+; 10:1               ; 8 bits    ; 48 LEs        ; 8 LEs                ; 40 LEs                 ; Yes        ; |pl_riscv_cpu|data_mem:datamem|data_ram[45][11]                      ;
+; 10:1               ; 8 bits    ; 48 LEs        ; 8 LEs                ; 40 LEs                 ; Yes        ; |pl_riscv_cpu|data_mem:datamem|data_ram[46][14]                      ;
+; 10:1               ; 8 bits    ; 48 LEs        ; 8 LEs                ; 40 LEs                 ; Yes        ; |pl_riscv_cpu|data_mem:datamem|data_ram[47][14]                      ;
+; 10:1               ; 8 bits    ; 48 LEs        ; 8 LEs                ; 40 LEs                 ; Yes        ; |pl_riscv_cpu|data_mem:datamem|data_ram[48][10]                      ;
+; 10:1               ; 8 bits    ; 48 LEs        ; 8 LEs                ; 40 LEs                 ; Yes        ; |pl_riscv_cpu|data_mem:datamem|data_ram[49][15]                      ;
+; 10:1               ; 8 bits    ; 48 LEs        ; 8 LEs                ; 40 LEs                 ; Yes        ; |pl_riscv_cpu|data_mem:datamem|data_ram[50][11]                      ;
+; 10:1               ; 8 bits    ; 48 LEs        ; 8 LEs                ; 40 LEs                 ; Yes        ; |pl_riscv_cpu|data_mem:datamem|data_ram[51][9]                       ;
+; 10:1               ; 8 bits    ; 48 LEs        ; 8 LEs                ; 40 LEs                 ; Yes        ; |pl_riscv_cpu|data_mem:datamem|data_ram[52][12]                      ;
+; 10:1               ; 8 bits    ; 48 LEs        ; 8 LEs                ; 40 LEs                 ; Yes        ; |pl_riscv_cpu|data_mem:datamem|data_ram[53][10]                      ;
+; 10:1               ; 8 bits    ; 48 LEs        ; 8 LEs                ; 40 LEs                 ; Yes        ; |pl_riscv_cpu|data_mem:datamem|data_ram[54][12]                      ;
+; 10:1               ; 8 bits    ; 48 LEs        ; 8 LEs                ; 40 LEs                 ; Yes        ; |pl_riscv_cpu|data_mem:datamem|data_ram[55][14]                      ;
+; 10:1               ; 8 bits    ; 48 LEs        ; 8 LEs                ; 40 LEs                 ; Yes        ; |pl_riscv_cpu|data_mem:datamem|data_ram[56][14]                      ;
+; 10:1               ; 8 bits    ; 48 LEs        ; 8 LEs                ; 40 LEs                 ; Yes        ; |pl_riscv_cpu|data_mem:datamem|data_ram[57][13]                      ;
+; 10:1               ; 8 bits    ; 48 LEs        ; 8 LEs                ; 40 LEs                 ; Yes        ; |pl_riscv_cpu|data_mem:datamem|data_ram[58][14]                      ;
+; 10:1               ; 8 bits    ; 48 LEs        ; 8 LEs                ; 40 LEs                 ; Yes        ; |pl_riscv_cpu|data_mem:datamem|data_ram[59][11]                      ;
+; 10:1               ; 8 bits    ; 48 LEs        ; 8 LEs                ; 40 LEs                 ; Yes        ; |pl_riscv_cpu|data_mem:datamem|data_ram[60][12]                      ;
+; 10:1               ; 8 bits    ; 48 LEs        ; 8 LEs                ; 40 LEs                 ; Yes        ; |pl_riscv_cpu|data_mem:datamem|data_ram[61][12]                      ;
+; 10:1               ; 8 bits    ; 48 LEs        ; 8 LEs                ; 40 LEs                 ; Yes        ; |pl_riscv_cpu|data_mem:datamem|data_ram[62][12]                      ;
+; 10:1               ; 8 bits    ; 48 LEs        ; 8 LEs                ; 40 LEs                 ; Yes        ; |pl_riscv_cpu|data_mem:datamem|data_ram[63][12]                      ;
+; 10:1               ; 8 bits    ; 48 LEs        ; 8 LEs                ; 40 LEs                 ; Yes        ; |pl_riscv_cpu|data_mem:datamem|data_ram[64][12]                      ;
+; 10:1               ; 8 bits    ; 48 LEs        ; 8 LEs                ; 40 LEs                 ; Yes        ; |pl_riscv_cpu|data_mem:datamem|data_ram[65][15]                      ;
+; 10:1               ; 8 bits    ; 48 LEs        ; 8 LEs                ; 40 LEs                 ; Yes        ; |pl_riscv_cpu|data_mem:datamem|data_ram[66][9]                       ;
+; 10:1               ; 8 bits    ; 48 LEs        ; 8 LEs                ; 40 LEs                 ; Yes        ; |pl_riscv_cpu|data_mem:datamem|data_ram[67][8]                       ;
+; 10:1               ; 8 bits    ; 48 LEs        ; 8 LEs                ; 40 LEs                 ; Yes        ; |pl_riscv_cpu|data_mem:datamem|data_ram[68][8]                       ;
+; 10:1               ; 8 bits    ; 48 LEs        ; 8 LEs                ; 40 LEs                 ; Yes        ; |pl_riscv_cpu|data_mem:datamem|data_ram[69][10]                      ;
+; 10:1               ; 8 bits    ; 48 LEs        ; 8 LEs                ; 40 LEs                 ; Yes        ; |pl_riscv_cpu|data_mem:datamem|data_ram[70][13]                      ;
+; 10:1               ; 8 bits    ; 48 LEs        ; 8 LEs                ; 40 LEs                 ; Yes        ; |pl_riscv_cpu|data_mem:datamem|data_ram[71][9]                       ;
+; 10:1               ; 8 bits    ; 48 LEs        ; 8 LEs                ; 40 LEs                 ; Yes        ; |pl_riscv_cpu|data_mem:datamem|data_ram[72][9]                       ;
+; 10:1               ; 8 bits    ; 48 LEs        ; 8 LEs                ; 40 LEs                 ; Yes        ; |pl_riscv_cpu|data_mem:datamem|data_ram[73][9]                       ;
+; 10:1               ; 8 bits    ; 48 LEs        ; 8 LEs                ; 40 LEs                 ; Yes        ; |pl_riscv_cpu|data_mem:datamem|data_ram[74][8]                       ;
+; 10:1               ; 8 bits    ; 48 LEs        ; 8 LEs                ; 40 LEs                 ; Yes        ; |pl_riscv_cpu|data_mem:datamem|data_ram[75][10]                      ;
+; 10:1               ; 8 bits    ; 48 LEs        ; 8 LEs                ; 40 LEs                 ; Yes        ; |pl_riscv_cpu|data_mem:datamem|data_ram[76][10]                      ;
+; 10:1               ; 8 bits    ; 48 LEs        ; 8 LEs                ; 40 LEs                 ; Yes        ; |pl_riscv_cpu|data_mem:datamem|data_ram[77][9]                       ;
+; 10:1               ; 8 bits    ; 48 LEs        ; 8 LEs                ; 40 LEs                 ; Yes        ; |pl_riscv_cpu|data_mem:datamem|data_ram[78][13]                      ;
+; 10:1               ; 8 bits    ; 48 LEs        ; 8 LEs                ; 40 LEs                 ; Yes        ; |pl_riscv_cpu|data_mem:datamem|data_ram[79][10]                      ;
+; 10:1               ; 8 bits    ; 48 LEs        ; 8 LEs                ; 40 LEs                 ; Yes        ; |pl_riscv_cpu|data_mem:datamem|data_ram[80][9]                       ;
+; 10:1               ; 8 bits    ; 48 LEs        ; 8 LEs                ; 40 LEs                 ; Yes        ; |pl_riscv_cpu|data_mem:datamem|data_ram[81][10]                      ;
+; 10:1               ; 8 bits    ; 48 LEs        ; 8 LEs                ; 40 LEs                 ; Yes        ; |pl_riscv_cpu|data_mem:datamem|data_ram[82][11]                      ;
+; 10:1               ; 8 bits    ; 48 LEs        ; 8 LEs                ; 40 LEs                 ; Yes        ; |pl_riscv_cpu|data_mem:datamem|data_ram[83][9]                       ;
+; 10:1               ; 8 bits    ; 48 LEs        ; 8 LEs                ; 40 LEs                 ; Yes        ; |pl_riscv_cpu|data_mem:datamem|data_ram[84][11]                      ;
+; 10:1               ; 8 bits    ; 48 LEs        ; 8 LEs                ; 40 LEs                 ; Yes        ; |pl_riscv_cpu|data_mem:datamem|data_ram[85][14]                      ;
+; 10:1               ; 8 bits    ; 48 LEs        ; 8 LEs                ; 40 LEs                 ; Yes        ; |pl_riscv_cpu|data_mem:datamem|data_ram[86][13]                      ;
+; 10:1               ; 8 bits    ; 48 LEs        ; 8 LEs                ; 40 LEs                 ; Yes        ; |pl_riscv_cpu|data_mem:datamem|data_ram[87][13]                      ;
+; 10:1               ; 8 bits    ; 48 LEs        ; 8 LEs                ; 40 LEs                 ; Yes        ; |pl_riscv_cpu|data_mem:datamem|data_ram[88][13]                      ;
+; 10:1               ; 8 bits    ; 48 LEs        ; 8 LEs                ; 40 LEs                 ; Yes        ; |pl_riscv_cpu|data_mem:datamem|data_ram[89][13]                      ;
+; 10:1               ; 8 bits    ; 48 LEs        ; 8 LEs                ; 40 LEs                 ; Yes        ; |pl_riscv_cpu|data_mem:datamem|data_ram[90][13]                      ;
+; 10:1               ; 8 bits    ; 48 LEs        ; 8 LEs                ; 40 LEs                 ; Yes        ; |pl_riscv_cpu|data_mem:datamem|data_ram[91][13]                      ;
+; 10:1               ; 8 bits    ; 48 LEs        ; 8 LEs                ; 40 LEs                 ; Yes        ; |pl_riscv_cpu|data_mem:datamem|data_ram[92][10]                      ;
+; 10:1               ; 8 bits    ; 48 LEs        ; 8 LEs                ; 40 LEs                 ; Yes        ; |pl_riscv_cpu|data_mem:datamem|data_ram[93][8]                       ;
+; 10:1               ; 8 bits    ; 48 LEs        ; 8 LEs                ; 40 LEs                 ; Yes        ; |pl_riscv_cpu|data_mem:datamem|data_ram[94][10]                      ;
+; 10:1               ; 8 bits    ; 48 LEs        ; 8 LEs                ; 40 LEs                 ; Yes        ; |pl_riscv_cpu|data_mem:datamem|data_ram[95][10]                      ;
+; 10:1               ; 8 bits    ; 48 LEs        ; 8 LEs                ; 40 LEs                 ; Yes        ; |pl_riscv_cpu|data_mem:datamem|data_ram[96][14]                      ;
+; 10:1               ; 8 bits    ; 48 LEs        ; 8 LEs                ; 40 LEs                 ; Yes        ; |pl_riscv_cpu|data_mem:datamem|data_ram[97][10]                      ;
+; 10:1               ; 8 bits    ; 48 LEs        ; 8 LEs                ; 40 LEs                 ; Yes        ; |pl_riscv_cpu|data_mem:datamem|data_ram[98][12]                      ;
+; 10:1               ; 8 bits    ; 48 LEs        ; 8 LEs                ; 40 LEs                 ; Yes        ; |pl_riscv_cpu|data_mem:datamem|data_ram[99][10]                      ;
+; 10:1               ; 8 bits    ; 48 LEs        ; 8 LEs                ; 40 LEs                 ; Yes        ; |pl_riscv_cpu|data_mem:datamem|data_ram[100][13]                     ;
+; 10:1               ; 8 bits    ; 48 LEs        ; 8 LEs                ; 40 LEs                 ; Yes        ; |pl_riscv_cpu|data_mem:datamem|data_ram[101][11]                     ;
+; 10:1               ; 8 bits    ; 48 LEs        ; 8 LEs                ; 40 LEs                 ; Yes        ; |pl_riscv_cpu|data_mem:datamem|data_ram[102][11]                     ;
+; 10:1               ; 8 bits    ; 48 LEs        ; 8 LEs                ; 40 LEs                 ; Yes        ; |pl_riscv_cpu|data_mem:datamem|data_ram[103][12]                     ;
+; 10:1               ; 8 bits    ; 48 LEs        ; 8 LEs                ; 40 LEs                 ; Yes        ; |pl_riscv_cpu|data_mem:datamem|data_ram[104][12]                     ;
+; 10:1               ; 8 bits    ; 48 LEs        ; 8 LEs                ; 40 LEs                 ; Yes        ; |pl_riscv_cpu|data_mem:datamem|data_ram[105][11]                     ;
+; 10:1               ; 8 bits    ; 48 LEs        ; 8 LEs                ; 40 LEs                 ; Yes        ; |pl_riscv_cpu|data_mem:datamem|data_ram[106][12]                     ;
+; 10:1               ; 8 bits    ; 48 LEs        ; 8 LEs                ; 40 LEs                 ; Yes        ; |pl_riscv_cpu|data_mem:datamem|data_ram[107][14]                     ;
+; 10:1               ; 8 bits    ; 48 LEs        ; 8 LEs                ; 40 LEs                 ; Yes        ; |pl_riscv_cpu|data_mem:datamem|data_ram[108][14]                     ;
+; 10:1               ; 8 bits    ; 48 LEs        ; 8 LEs                ; 40 LEs                 ; Yes        ; |pl_riscv_cpu|data_mem:datamem|data_ram[109][14]                     ;
+; 10:1               ; 8 bits    ; 48 LEs        ; 8 LEs                ; 40 LEs                 ; Yes        ; |pl_riscv_cpu|data_mem:datamem|data_ram[110][14]                     ;
+; 10:1               ; 8 bits    ; 48 LEs        ; 8 LEs                ; 40 LEs                 ; Yes        ; |pl_riscv_cpu|data_mem:datamem|data_ram[111][14]                     ;
+; 10:1               ; 8 bits    ; 48 LEs        ; 8 LEs                ; 40 LEs                 ; Yes        ; |pl_riscv_cpu|data_mem:datamem|data_ram[112][14]                     ;
+; 10:1               ; 8 bits    ; 48 LEs        ; 8 LEs                ; 40 LEs                 ; Yes        ; |pl_riscv_cpu|data_mem:datamem|data_ram[113][12]                     ;
+; 10:1               ; 8 bits    ; 48 LEs        ; 8 LEs                ; 40 LEs                 ; Yes        ; |pl_riscv_cpu|data_mem:datamem|data_ram[114][14]                     ;
+; 10:1               ; 8 bits    ; 48 LEs        ; 8 LEs                ; 40 LEs                 ; Yes        ; |pl_riscv_cpu|data_mem:datamem|data_ram[115][12]                     ;
+; 10:1               ; 8 bits    ; 48 LEs        ; 8 LEs                ; 40 LEs                 ; Yes        ; |pl_riscv_cpu|data_mem:datamem|data_ram[116][10]                     ;
+; 10:1               ; 8 bits    ; 48 LEs        ; 8 LEs                ; 40 LEs                 ; Yes        ; |pl_riscv_cpu|data_mem:datamem|data_ram[117][13]                     ;
+; 10:1               ; 8 bits    ; 48 LEs        ; 8 LEs                ; 40 LEs                 ; Yes        ; |pl_riscv_cpu|data_mem:datamem|data_ram[118][11]                     ;
+; 10:1               ; 8 bits    ; 48 LEs        ; 8 LEs                ; 40 LEs                 ; Yes        ; |pl_riscv_cpu|data_mem:datamem|data_ram[119][9]                      ;
+; 10:1               ; 8 bits    ; 48 LEs        ; 8 LEs                ; 40 LEs                 ; Yes        ; |pl_riscv_cpu|data_mem:datamem|data_ram[120][8]                      ;
+; 10:1               ; 8 bits    ; 48 LEs        ; 8 LEs                ; 40 LEs                 ; Yes        ; |pl_riscv_cpu|data_mem:datamem|data_ram[121][8]                      ;
+; 10:1               ; 8 bits    ; 48 LEs        ; 8 LEs                ; 40 LEs                 ; Yes        ; |pl_riscv_cpu|data_mem:datamem|data_ram[122][12]                     ;
+; 10:1               ; 8 bits    ; 48 LEs        ; 8 LEs                ; 40 LEs                 ; Yes        ; |pl_riscv_cpu|data_mem:datamem|data_ram[123][15]                     ;
+; 10:1               ; 8 bits    ; 48 LEs        ; 8 LEs                ; 40 LEs                 ; Yes        ; |pl_riscv_cpu|data_mem:datamem|data_ram[124][10]                     ;
+; 10:1               ; 8 bits    ; 48 LEs        ; 8 LEs                ; 40 LEs                 ; Yes        ; |pl_riscv_cpu|data_mem:datamem|data_ram[125][15]                     ;
+; 10:1               ; 8 bits    ; 48 LEs        ; 8 LEs                ; 40 LEs                 ; Yes        ; |pl_riscv_cpu|data_mem:datamem|data_ram[126][11]                     ;
+; 10:1               ; 8 bits    ; 48 LEs        ; 8 LEs                ; 40 LEs                 ; Yes        ; |pl_riscv_cpu|data_mem:datamem|data_ram[127][8]                      ;
+; 11:1               ; 8 bits    ; 56 LEs        ; 16 LEs               ; 40 LEs                 ; Yes        ; |pl_riscv_cpu|data_mem:datamem|data_ram[0][27]                       ;
+; 11:1               ; 8 bits    ; 56 LEs        ; 16 LEs               ; 40 LEs                 ; Yes        ; |pl_riscv_cpu|data_mem:datamem|data_ram[1][27]                       ;
+; 11:1               ; 8 bits    ; 56 LEs        ; 16 LEs               ; 40 LEs                 ; Yes        ; |pl_riscv_cpu|data_mem:datamem|data_ram[2][24]                       ;
+; 11:1               ; 8 bits    ; 56 LEs        ; 16 LEs               ; 40 LEs                 ; Yes        ; |pl_riscv_cpu|data_mem:datamem|data_ram[3][24]                       ;
+; 11:1               ; 8 bits    ; 56 LEs        ; 16 LEs               ; 40 LEs                 ; Yes        ; |pl_riscv_cpu|data_mem:datamem|data_ram[4][29]                       ;
+; 11:1               ; 8 bits    ; 56 LEs        ; 16 LEs               ; 40 LEs                 ; Yes        ; |pl_riscv_cpu|data_mem:datamem|data_ram[5][31]                       ;
+; 11:1               ; 8 bits    ; 56 LEs        ; 16 LEs               ; 40 LEs                 ; Yes        ; |pl_riscv_cpu|data_mem:datamem|data_ram[6][28]                       ;
+; 11:1               ; 8 bits    ; 56 LEs        ; 16 LEs               ; 40 LEs                 ; Yes        ; |pl_riscv_cpu|data_mem:datamem|data_ram[7][25]                       ;
+; 11:1               ; 8 bits    ; 56 LEs        ; 16 LEs               ; 40 LEs                 ; Yes        ; |pl_riscv_cpu|data_mem:datamem|data_ram[8][25]                       ;
+; 11:1               ; 8 bits    ; 56 LEs        ; 16 LEs               ; 40 LEs                 ; Yes        ; |pl_riscv_cpu|data_mem:datamem|data_ram[9][25]                       ;
+; 11:1               ; 8 bits    ; 56 LEs        ; 16 LEs               ; 40 LEs                 ; Yes        ; |pl_riscv_cpu|data_mem:datamem|data_ram[10][25]                      ;
+; 11:1               ; 8 bits    ; 56 LEs        ; 16 LEs               ; 40 LEs                 ; Yes        ; |pl_riscv_cpu|data_mem:datamem|data_ram[11][25]                      ;
+; 11:1               ; 8 bits    ; 56 LEs        ; 16 LEs               ; 40 LEs                 ; Yes        ; |pl_riscv_cpu|data_mem:datamem|data_ram[12][25]                      ;
+; 11:1               ; 8 bits    ; 56 LEs        ; 16 LEs               ; 40 LEs                 ; Yes        ; |pl_riscv_cpu|data_mem:datamem|data_ram[13][25]                      ;
+; 11:1               ; 8 bits    ; 56 LEs        ; 16 LEs               ; 40 LEs                 ; Yes        ; |pl_riscv_cpu|data_mem:datamem|data_ram[14][25]                      ;
+; 11:1               ; 8 bits    ; 56 LEs        ; 16 LEs               ; 40 LEs                 ; Yes        ; |pl_riscv_cpu|data_mem:datamem|data_ram[15][25]                      ;
+; 11:1               ; 8 bits    ; 56 LEs        ; 16 LEs               ; 40 LEs                 ; Yes        ; |pl_riscv_cpu|data_mem:datamem|data_ram[16][25]                      ;
+; 11:1               ; 8 bits    ; 56 LEs        ; 16 LEs               ; 40 LEs                 ; Yes        ; |pl_riscv_cpu|data_mem:datamem|data_ram[17][25]                      ;
+; 11:1               ; 8 bits    ; 56 LEs        ; 16 LEs               ; 40 LEs                 ; Yes        ; |pl_riscv_cpu|data_mem:datamem|data_ram[18][29]                      ;
+; 11:1               ; 8 bits    ; 56 LEs        ; 16 LEs               ; 40 LEs                 ; Yes        ; |pl_riscv_cpu|data_mem:datamem|data_ram[19][25]                      ;
+; 11:1               ; 8 bits    ; 56 LEs        ; 16 LEs               ; 40 LEs                 ; Yes        ; |pl_riscv_cpu|data_mem:datamem|data_ram[20][25]                      ;
+; 11:1               ; 8 bits    ; 56 LEs        ; 16 LEs               ; 40 LEs                 ; Yes        ; |pl_riscv_cpu|data_mem:datamem|data_ram[21][25]                      ;
+; 11:1               ; 8 bits    ; 56 LEs        ; 16 LEs               ; 40 LEs                 ; Yes        ; |pl_riscv_cpu|data_mem:datamem|data_ram[22][25]                      ;
+; 11:1               ; 8 bits    ; 56 LEs        ; 16 LEs               ; 40 LEs                 ; Yes        ; |pl_riscv_cpu|data_mem:datamem|data_ram[23][25]                      ;
+; 11:1               ; 8 bits    ; 56 LEs        ; 16 LEs               ; 40 LEs                 ; Yes        ; |pl_riscv_cpu|data_mem:datamem|data_ram[24][26]                      ;
+; 11:1               ; 8 bits    ; 56 LEs        ; 16 LEs               ; 40 LEs                 ; Yes        ; |pl_riscv_cpu|data_mem:datamem|data_ram[25][30]                      ;
+; 11:1               ; 8 bits    ; 56 LEs        ; 16 LEs               ; 40 LEs                 ; Yes        ; |pl_riscv_cpu|data_mem:datamem|data_ram[26][25]                      ;
+; 11:1               ; 8 bits    ; 56 LEs        ; 16 LEs               ; 40 LEs                 ; Yes        ; |pl_riscv_cpu|data_mem:datamem|data_ram[27][25]                      ;
+; 11:1               ; 8 bits    ; 56 LEs        ; 16 LEs               ; 40 LEs                 ; Yes        ; |pl_riscv_cpu|data_mem:datamem|data_ram[28][25]                      ;
+; 11:1               ; 8 bits    ; 56 LEs        ; 16 LEs               ; 40 LEs                 ; Yes        ; |pl_riscv_cpu|data_mem:datamem|data_ram[29][25]                      ;
+; 11:1               ; 8 bits    ; 56 LEs        ; 16 LEs               ; 40 LEs                 ; Yes        ; |pl_riscv_cpu|data_mem:datamem|data_ram[30][31]                      ;
+; 11:1               ; 8 bits    ; 56 LEs        ; 16 LEs               ; 40 LEs                 ; Yes        ; |pl_riscv_cpu|data_mem:datamem|data_ram[31][29]                      ;
+; 11:1               ; 8 bits    ; 56 LEs        ; 16 LEs               ; 40 LEs                 ; Yes        ; |pl_riscv_cpu|data_mem:datamem|data_ram[32][28]                      ;
+; 11:1               ; 8 bits    ; 56 LEs        ; 16 LEs               ; 40 LEs                 ; Yes        ; |pl_riscv_cpu|data_mem:datamem|data_ram[33][26]                      ;
+; 11:1               ; 8 bits    ; 56 LEs        ; 16 LEs               ; 40 LEs                 ; Yes        ; |pl_riscv_cpu|data_mem:datamem|data_ram[34][25]                      ;
+; 11:1               ; 8 bits    ; 56 LEs        ; 16 LEs               ; 40 LEs                 ; Yes        ; |pl_riscv_cpu|data_mem:datamem|data_ram[35][31]                      ;
+; 11:1               ; 8 bits    ; 56 LEs        ; 16 LEs               ; 40 LEs                 ; Yes        ; |pl_riscv_cpu|data_mem:datamem|data_ram[36][31]                      ;
+; 11:1               ; 8 bits    ; 56 LEs        ; 16 LEs               ; 40 LEs                 ; Yes        ; |pl_riscv_cpu|data_mem:datamem|data_ram[37][25]                      ;
+; 11:1               ; 8 bits    ; 56 LEs        ; 16 LEs               ; 40 LEs                 ; Yes        ; |pl_riscv_cpu|data_mem:datamem|data_ram[38][25]                      ;
+; 11:1               ; 8 bits    ; 56 LEs        ; 16 LEs               ; 40 LEs                 ; Yes        ; |pl_riscv_cpu|data_mem:datamem|data_ram[39][31]                      ;
+; 11:1               ; 8 bits    ; 56 LEs        ; 16 LEs               ; 40 LEs                 ; Yes        ; |pl_riscv_cpu|data_mem:datamem|data_ram[40][26]                      ;
+; 11:1               ; 8 bits    ; 56 LEs        ; 16 LEs               ; 40 LEs                 ; Yes        ; |pl_riscv_cpu|data_mem:datamem|data_ram[41][28]                      ;
+; 11:1               ; 8 bits    ; 56 LEs        ; 16 LEs               ; 40 LEs                 ; Yes        ; |pl_riscv_cpu|data_mem:datamem|data_ram[42][24]                      ;
+; 11:1               ; 8 bits    ; 56 LEs        ; 16 LEs               ; 40 LEs                 ; Yes        ; |pl_riscv_cpu|data_mem:datamem|data_ram[43][26]                      ;
+; 11:1               ; 8 bits    ; 56 LEs        ; 16 LEs               ; 40 LEs                 ; Yes        ; |pl_riscv_cpu|data_mem:datamem|data_ram[44][26]                      ;
+; 11:1               ; 8 bits    ; 56 LEs        ; 16 LEs               ; 40 LEs                 ; Yes        ; |pl_riscv_cpu|data_mem:datamem|data_ram[45][28]                      ;
+; 11:1               ; 8 bits    ; 56 LEs        ; 16 LEs               ; 40 LEs                 ; Yes        ; |pl_riscv_cpu|data_mem:datamem|data_ram[46][26]                      ;
+; 11:1               ; 8 bits    ; 56 LEs        ; 16 LEs               ; 40 LEs                 ; Yes        ; |pl_riscv_cpu|data_mem:datamem|data_ram[47][26]                      ;
+; 11:1               ; 8 bits    ; 56 LEs        ; 16 LEs               ; 40 LEs                 ; Yes        ; |pl_riscv_cpu|data_mem:datamem|data_ram[48][30]                      ;
+; 11:1               ; 8 bits    ; 56 LEs        ; 16 LEs               ; 40 LEs                 ; Yes        ; |pl_riscv_cpu|data_mem:datamem|data_ram[49][28]                      ;
+; 11:1               ; 8 bits    ; 56 LEs        ; 16 LEs               ; 40 LEs                 ; Yes        ; |pl_riscv_cpu|data_mem:datamem|data_ram[50][29]                      ;
+; 11:1               ; 8 bits    ; 56 LEs        ; 16 LEs               ; 40 LEs                 ; Yes        ; |pl_riscv_cpu|data_mem:datamem|data_ram[51][25]                      ;
+; 11:1               ; 8 bits    ; 56 LEs        ; 16 LEs               ; 40 LEs                 ; Yes        ; |pl_riscv_cpu|data_mem:datamem|data_ram[52][27]                      ;
+; 11:1               ; 8 bits    ; 56 LEs        ; 16 LEs               ; 40 LEs                 ; Yes        ; |pl_riscv_cpu|data_mem:datamem|data_ram[53][29]                      ;
+; 11:1               ; 8 bits    ; 56 LEs        ; 16 LEs               ; 40 LEs                 ; Yes        ; |pl_riscv_cpu|data_mem:datamem|data_ram[54][28]                      ;
+; 11:1               ; 8 bits    ; 56 LEs        ; 16 LEs               ; 40 LEs                 ; Yes        ; |pl_riscv_cpu|data_mem:datamem|data_ram[55][25]                      ;
+; 11:1               ; 8 bits    ; 56 LEs        ; 16 LEs               ; 40 LEs                 ; Yes        ; |pl_riscv_cpu|data_mem:datamem|data_ram[56][24]                      ;
+; 11:1               ; 8 bits    ; 56 LEs        ; 16 LEs               ; 40 LEs                 ; Yes        ; |pl_riscv_cpu|data_mem:datamem|data_ram[57][24]                      ;
+; 11:1               ; 8 bits    ; 56 LEs        ; 16 LEs               ; 40 LEs                 ; Yes        ; |pl_riscv_cpu|data_mem:datamem|data_ram[58][25]                      ;
+; 11:1               ; 8 bits    ; 56 LEs        ; 16 LEs               ; 40 LEs                 ; Yes        ; |pl_riscv_cpu|data_mem:datamem|data_ram[59][29]                      ;
+; 11:1               ; 8 bits    ; 56 LEs        ; 16 LEs               ; 40 LEs                 ; Yes        ; |pl_riscv_cpu|data_mem:datamem|data_ram[60][31]                      ;
+; 11:1               ; 8 bits    ; 56 LEs        ; 16 LEs               ; 40 LEs                 ; Yes        ; |pl_riscv_cpu|data_mem:datamem|data_ram[61][29]                      ;
+; 11:1               ; 8 bits    ; 56 LEs        ; 16 LEs               ; 40 LEs                 ; Yes        ; |pl_riscv_cpu|data_mem:datamem|data_ram[62][26]                      ;
+; 11:1               ; 8 bits    ; 56 LEs        ; 16 LEs               ; 40 LEs                 ; Yes        ; |pl_riscv_cpu|data_mem:datamem|data_ram[63][24]                      ;
+; 11:1               ; 8 bits    ; 56 LEs        ; 16 LEs               ; 40 LEs                 ; Yes        ; |pl_riscv_cpu|data_mem:datamem|data_ram[64][29]                      ;
+; 11:1               ; 8 bits    ; 56 LEs        ; 16 LEs               ; 40 LEs                 ; Yes        ; |pl_riscv_cpu|data_mem:datamem|data_ram[65][30]                      ;
+; 11:1               ; 8 bits    ; 56 LEs        ; 16 LEs               ; 40 LEs                 ; Yes        ; |pl_riscv_cpu|data_mem:datamem|data_ram[66][30]                      ;
+; 11:1               ; 8 bits    ; 56 LEs        ; 16 LEs               ; 40 LEs                 ; Yes        ; |pl_riscv_cpu|data_mem:datamem|data_ram[67][30]                      ;
+; 11:1               ; 8 bits    ; 56 LEs        ; 16 LEs               ; 40 LEs                 ; Yes        ; |pl_riscv_cpu|data_mem:datamem|data_ram[68][30]                      ;
+; 11:1               ; 8 bits    ; 56 LEs        ; 16 LEs               ; 40 LEs                 ; Yes        ; |pl_riscv_cpu|data_mem:datamem|data_ram[69][30]                      ;
+; 11:1               ; 8 bits    ; 56 LEs        ; 16 LEs               ; 40 LEs                 ; Yes        ; |pl_riscv_cpu|data_mem:datamem|data_ram[70][30]                      ;
+; 11:1               ; 8 bits    ; 56 LEs        ; 16 LEs               ; 40 LEs                 ; Yes        ; |pl_riscv_cpu|data_mem:datamem|data_ram[71][30]                      ;
+; 11:1               ; 8 bits    ; 56 LEs        ; 16 LEs               ; 40 LEs                 ; Yes        ; |pl_riscv_cpu|data_mem:datamem|data_ram[72][30]                      ;
+; 11:1               ; 8 bits    ; 56 LEs        ; 16 LEs               ; 40 LEs                 ; Yes        ; |pl_riscv_cpu|data_mem:datamem|data_ram[73][30]                      ;
+; 11:1               ; 8 bits    ; 56 LEs        ; 16 LEs               ; 40 LEs                 ; Yes        ; |pl_riscv_cpu|data_mem:datamem|data_ram[74][30]                      ;
+; 11:1               ; 8 bits    ; 56 LEs        ; 16 LEs               ; 40 LEs                 ; Yes        ; |pl_riscv_cpu|data_mem:datamem|data_ram[75][25]                      ;
+; 11:1               ; 8 bits    ; 56 LEs        ; 16 LEs               ; 40 LEs                 ; Yes        ; |pl_riscv_cpu|data_mem:datamem|data_ram[76][31]                      ;
+; 11:1               ; 8 bits    ; 56 LEs        ; 16 LEs               ; 40 LEs                 ; Yes        ; |pl_riscv_cpu|data_mem:datamem|data_ram[77][25]                      ;
+; 11:1               ; 8 bits    ; 56 LEs        ; 16 LEs               ; 40 LEs                 ; Yes        ; |pl_riscv_cpu|data_mem:datamem|data_ram[78][30]                      ;
+; 11:1               ; 8 bits    ; 56 LEs        ; 16 LEs               ; 40 LEs                 ; Yes        ; |pl_riscv_cpu|data_mem:datamem|data_ram[79][30]                      ;
+; 11:1               ; 8 bits    ; 56 LEs        ; 16 LEs               ; 40 LEs                 ; Yes        ; |pl_riscv_cpu|data_mem:datamem|data_ram[80][30]                      ;
+; 11:1               ; 8 bits    ; 56 LEs        ; 16 LEs               ; 40 LEs                 ; Yes        ; |pl_riscv_cpu|data_mem:datamem|data_ram[81][30]                      ;
+; 11:1               ; 8 bits    ; 56 LEs        ; 16 LEs               ; 40 LEs                 ; Yes        ; |pl_riscv_cpu|data_mem:datamem|data_ram[82][28]                      ;
+; 11:1               ; 8 bits    ; 56 LEs        ; 16 LEs               ; 40 LEs                 ; Yes        ; |pl_riscv_cpu|data_mem:datamem|data_ram[83][30]                      ;
+; 11:1               ; 8 bits    ; 56 LEs        ; 16 LEs               ; 40 LEs                 ; Yes        ; |pl_riscv_cpu|data_mem:datamem|data_ram[84][28]                      ;
+; 11:1               ; 8 bits    ; 56 LEs        ; 16 LEs               ; 40 LEs                 ; Yes        ; |pl_riscv_cpu|data_mem:datamem|data_ram[85][28]                      ;
+; 11:1               ; 8 bits    ; 56 LEs        ; 16 LEs               ; 40 LEs                 ; Yes        ; |pl_riscv_cpu|data_mem:datamem|data_ram[86][28]                      ;
+; 11:1               ; 8 bits    ; 56 LEs        ; 16 LEs               ; 40 LEs                 ; Yes        ; |pl_riscv_cpu|data_mem:datamem|data_ram[87][28]                      ;
+; 11:1               ; 8 bits    ; 56 LEs        ; 16 LEs               ; 40 LEs                 ; Yes        ; |pl_riscv_cpu|data_mem:datamem|data_ram[88][28]                      ;
+; 11:1               ; 8 bits    ; 56 LEs        ; 16 LEs               ; 40 LEs                 ; Yes        ; |pl_riscv_cpu|data_mem:datamem|data_ram[89][25]                      ;
+; 11:1               ; 8 bits    ; 56 LEs        ; 16 LEs               ; 40 LEs                 ; Yes        ; |pl_riscv_cpu|data_mem:datamem|data_ram[90][25]                      ;
+; 11:1               ; 8 bits    ; 56 LEs        ; 16 LEs               ; 40 LEs                 ; Yes        ; |pl_riscv_cpu|data_mem:datamem|data_ram[91][25]                      ;
+; 11:1               ; 8 bits    ; 56 LEs        ; 16 LEs               ; 40 LEs                 ; Yes        ; |pl_riscv_cpu|data_mem:datamem|data_ram[92][25]                      ;
+; 11:1               ; 8 bits    ; 56 LEs        ; 16 LEs               ; 40 LEs                 ; Yes        ; |pl_riscv_cpu|data_mem:datamem|data_ram[93][25]                      ;
+; 11:1               ; 8 bits    ; 56 LEs        ; 16 LEs               ; 40 LEs                 ; Yes        ; |pl_riscv_cpu|data_mem:datamem|data_ram[94][25]                      ;
+; 11:1               ; 8 bits    ; 56 LEs        ; 16 LEs               ; 40 LEs                 ; Yes        ; |pl_riscv_cpu|data_mem:datamem|data_ram[95][25]                      ;
+; 11:1               ; 8 bits    ; 56 LEs        ; 16 LEs               ; 40 LEs                 ; Yes        ; |pl_riscv_cpu|data_mem:datamem|data_ram[96][25]                      ;
+; 11:1               ; 8 bits    ; 56 LEs        ; 16 LEs               ; 40 LEs                 ; Yes        ; |pl_riscv_cpu|data_mem:datamem|data_ram[97][25]                      ;
+; 11:1               ; 8 bits    ; 56 LEs        ; 16 LEs               ; 40 LEs                 ; Yes        ; |pl_riscv_cpu|data_mem:datamem|data_ram[98][25]                      ;
+; 11:1               ; 8 bits    ; 56 LEs        ; 16 LEs               ; 40 LEs                 ; Yes        ; |pl_riscv_cpu|data_mem:datamem|data_ram[99][25]                      ;
+; 11:1               ; 8 bits    ; 56 LEs        ; 16 LEs               ; 40 LEs                 ; Yes        ; |pl_riscv_cpu|data_mem:datamem|data_ram[100][26]                     ;
+; 11:1               ; 8 bits    ; 56 LEs        ; 16 LEs               ; 40 LEs                 ; Yes        ; |pl_riscv_cpu|data_mem:datamem|data_ram[101][30]                     ;
+; 11:1               ; 8 bits    ; 56 LEs        ; 16 LEs               ; 40 LEs                 ; Yes        ; |pl_riscv_cpu|data_mem:datamem|data_ram[102][27]                     ;
+; 11:1               ; 8 bits    ; 56 LEs        ; 16 LEs               ; 40 LEs                 ; Yes        ; |pl_riscv_cpu|data_mem:datamem|data_ram[103][29]                     ;
+; 11:1               ; 8 bits    ; 56 LEs        ; 16 LEs               ; 40 LEs                 ; Yes        ; |pl_riscv_cpu|data_mem:datamem|data_ram[104][26]                     ;
+; 11:1               ; 8 bits    ; 56 LEs        ; 16 LEs               ; 40 LEs                 ; Yes        ; |pl_riscv_cpu|data_mem:datamem|data_ram[105][24]                     ;
+; 11:1               ; 8 bits    ; 56 LEs        ; 16 LEs               ; 40 LEs                 ; Yes        ; |pl_riscv_cpu|data_mem:datamem|data_ram[106][29]                     ;
+; 11:1               ; 8 bits    ; 56 LEs        ; 16 LEs               ; 40 LEs                 ; Yes        ; |pl_riscv_cpu|data_mem:datamem|data_ram[107][29]                     ;
+; 11:1               ; 8 bits    ; 56 LEs        ; 16 LEs               ; 40 LEs                 ; Yes        ; |pl_riscv_cpu|data_mem:datamem|data_ram[108][24]                     ;
+; 11:1               ; 8 bits    ; 56 LEs        ; 16 LEs               ; 40 LEs                 ; Yes        ; |pl_riscv_cpu|data_mem:datamem|data_ram[109][25]                     ;
+; 11:1               ; 8 bits    ; 56 LEs        ; 16 LEs               ; 40 LEs                 ; Yes        ; |pl_riscv_cpu|data_mem:datamem|data_ram[110][25]                     ;
+; 11:1               ; 8 bits    ; 56 LEs        ; 16 LEs               ; 40 LEs                 ; Yes        ; |pl_riscv_cpu|data_mem:datamem|data_ram[111][27]                     ;
+; 11:1               ; 8 bits    ; 56 LEs        ; 16 LEs               ; 40 LEs                 ; Yes        ; |pl_riscv_cpu|data_mem:datamem|data_ram[112][29]                     ;
+; 11:1               ; 8 bits    ; 56 LEs        ; 16 LEs               ; 40 LEs                 ; Yes        ; |pl_riscv_cpu|data_mem:datamem|data_ram[113][29]                     ;
+; 11:1               ; 8 bits    ; 56 LEs        ; 16 LEs               ; 40 LEs                 ; Yes        ; |pl_riscv_cpu|data_mem:datamem|data_ram[114][29]                     ;
+; 11:1               ; 8 bits    ; 56 LEs        ; 16 LEs               ; 40 LEs                 ; Yes        ; |pl_riscv_cpu|data_mem:datamem|data_ram[115][29]                     ;
+; 11:1               ; 8 bits    ; 56 LEs        ; 16 LEs               ; 40 LEs                 ; Yes        ; |pl_riscv_cpu|data_mem:datamem|data_ram[116][26]                     ;
+; 11:1               ; 8 bits    ; 56 LEs        ; 16 LEs               ; 40 LEs                 ; Yes        ; |pl_riscv_cpu|data_mem:datamem|data_ram[117][31]                     ;
+; 11:1               ; 8 bits    ; 56 LEs        ; 16 LEs               ; 40 LEs                 ; Yes        ; |pl_riscv_cpu|data_mem:datamem|data_ram[118][25]                     ;
+; 11:1               ; 8 bits    ; 56 LEs        ; 16 LEs               ; 40 LEs                 ; Yes        ; |pl_riscv_cpu|data_mem:datamem|data_ram[119][24]                     ;
+; 11:1               ; 8 bits    ; 56 LEs        ; 16 LEs               ; 40 LEs                 ; Yes        ; |pl_riscv_cpu|data_mem:datamem|data_ram[120][24]                     ;
+; 11:1               ; 8 bits    ; 56 LEs        ; 16 LEs               ; 40 LEs                 ; Yes        ; |pl_riscv_cpu|data_mem:datamem|data_ram[121][29]                     ;
+; 11:1               ; 8 bits    ; 56 LEs        ; 16 LEs               ; 40 LEs                 ; Yes        ; |pl_riscv_cpu|data_mem:datamem|data_ram[122][27]                     ;
+; 11:1               ; 8 bits    ; 56 LEs        ; 16 LEs               ; 40 LEs                 ; Yes        ; |pl_riscv_cpu|data_mem:datamem|data_ram[123][27]                     ;
+; 11:1               ; 8 bits    ; 56 LEs        ; 16 LEs               ; 40 LEs                 ; Yes        ; |pl_riscv_cpu|data_mem:datamem|data_ram[124][25]                     ;
+; 11:1               ; 8 bits    ; 56 LEs        ; 16 LEs               ; 40 LEs                 ; Yes        ; |pl_riscv_cpu|data_mem:datamem|data_ram[125][25]                     ;
+; 11:1               ; 8 bits    ; 56 LEs        ; 16 LEs               ; 40 LEs                 ; Yes        ; |pl_riscv_cpu|data_mem:datamem|data_ram[126][27]                     ;
+; 11:1               ; 8 bits    ; 56 LEs        ; 16 LEs               ; 40 LEs                 ; Yes        ; |pl_riscv_cpu|data_mem:datamem|data_ram[127][27]                     ;
+; 11:1               ; 8 bits    ; 56 LEs        ; 8 LEs                ; 48 LEs                 ; Yes        ; |pl_riscv_cpu|data_mem:datamem|data_ram[127][21]                     ;
+; 11:1               ; 8 bits    ; 56 LEs        ; 8 LEs                ; 48 LEs                 ; Yes        ; |pl_riscv_cpu|data_mem:datamem|data_ram[126][19]                     ;
+; 11:1               ; 8 bits    ; 56 LEs        ; 8 LEs                ; 48 LEs                 ; Yes        ; |pl_riscv_cpu|data_mem:datamem|data_ram[125][19]                     ;
+; 11:1               ; 8 bits    ; 56 LEs        ; 8 LEs                ; 48 LEs                 ; Yes        ; |pl_riscv_cpu|data_mem:datamem|data_ram[124][19]                     ;
+; 11:1               ; 8 bits    ; 56 LEs        ; 8 LEs                ; 48 LEs                 ; Yes        ; |pl_riscv_cpu|data_mem:datamem|data_ram[123][19]                     ;
+; 11:1               ; 8 bits    ; 56 LEs        ; 8 LEs                ; 48 LEs                 ; Yes        ; |pl_riscv_cpu|data_mem:datamem|data_ram[122][19]                     ;
+; 11:1               ; 8 bits    ; 56 LEs        ; 8 LEs                ; 48 LEs                 ; Yes        ; |pl_riscv_cpu|data_mem:datamem|data_ram[121][21]                     ;
+; 11:1               ; 8 bits    ; 56 LEs        ; 8 LEs                ; 48 LEs                 ; Yes        ; |pl_riscv_cpu|data_mem:datamem|data_ram[120][22]                     ;
+; 11:1               ; 8 bits    ; 56 LEs        ; 8 LEs                ; 48 LEs                 ; Yes        ; |pl_riscv_cpu|data_mem:datamem|data_ram[119][19]                     ;
+; 11:1               ; 8 bits    ; 56 LEs        ; 8 LEs                ; 48 LEs                 ; Yes        ; |pl_riscv_cpu|data_mem:datamem|data_ram[118][23]                     ;
+; 11:1               ; 8 bits    ; 56 LEs        ; 8 LEs                ; 48 LEs                 ; Yes        ; |pl_riscv_cpu|data_mem:datamem|data_ram[117][21]                     ;
+; 11:1               ; 8 bits    ; 56 LEs        ; 8 LEs                ; 48 LEs                 ; Yes        ; |pl_riscv_cpu|data_mem:datamem|data_ram[116][22]                     ;
+; 11:1               ; 8 bits    ; 56 LEs        ; 8 LEs                ; 48 LEs                 ; Yes        ; |pl_riscv_cpu|data_mem:datamem|data_ram[115][18]                     ;
+; 11:1               ; 8 bits    ; 56 LEs        ; 8 LEs                ; 48 LEs                 ; Yes        ; |pl_riscv_cpu|data_mem:datamem|data_ram[114][22]                     ;
+; 11:1               ; 8 bits    ; 56 LEs        ; 8 LEs                ; 48 LEs                 ; Yes        ; |pl_riscv_cpu|data_mem:datamem|data_ram[113][20]                     ;
+; 11:1               ; 8 bits    ; 56 LEs        ; 8 LEs                ; 48 LEs                 ; Yes        ; |pl_riscv_cpu|data_mem:datamem|data_ram[112][20]                     ;
+; 11:1               ; 8 bits    ; 56 LEs        ; 8 LEs                ; 48 LEs                 ; Yes        ; |pl_riscv_cpu|data_mem:datamem|data_ram[111][20]                     ;
+; 11:1               ; 8 bits    ; 56 LEs        ; 8 LEs                ; 48 LEs                 ; Yes        ; |pl_riscv_cpu|data_mem:datamem|data_ram[110][20]                     ;
+; 11:1               ; 8 bits    ; 56 LEs        ; 8 LEs                ; 48 LEs                 ; Yes        ; |pl_riscv_cpu|data_mem:datamem|data_ram[109][20]                     ;
+; 11:1               ; 8 bits    ; 56 LEs        ; 8 LEs                ; 48 LEs                 ; Yes        ; |pl_riscv_cpu|data_mem:datamem|data_ram[108][19]                     ;
+; 11:1               ; 8 bits    ; 56 LEs        ; 8 LEs                ; 48 LEs                 ; Yes        ; |pl_riscv_cpu|data_mem:datamem|data_ram[107][22]                     ;
+; 11:1               ; 8 bits    ; 56 LEs        ; 8 LEs                ; 48 LEs                 ; Yes        ; |pl_riscv_cpu|data_mem:datamem|data_ram[106][21]                     ;
+; 11:1               ; 8 bits    ; 56 LEs        ; 8 LEs                ; 48 LEs                 ; Yes        ; |pl_riscv_cpu|data_mem:datamem|data_ram[105][21]                     ;
+; 11:1               ; 8 bits    ; 56 LEs        ; 8 LEs                ; 48 LEs                 ; Yes        ; |pl_riscv_cpu|data_mem:datamem|data_ram[104][21]                     ;
+; 11:1               ; 8 bits    ; 56 LEs        ; 8 LEs                ; 48 LEs                 ; Yes        ; |pl_riscv_cpu|data_mem:datamem|data_ram[103][22]                     ;
+; 11:1               ; 8 bits    ; 56 LEs        ; 8 LEs                ; 48 LEs                 ; Yes        ; |pl_riscv_cpu|data_mem:datamem|data_ram[102][23]                     ;
+; 11:1               ; 8 bits    ; 56 LEs        ; 8 LEs                ; 48 LEs                 ; Yes        ; |pl_riscv_cpu|data_mem:datamem|data_ram[101][19]                     ;
+; 11:1               ; 8 bits    ; 56 LEs        ; 8 LEs                ; 48 LEs                 ; Yes        ; |pl_riscv_cpu|data_mem:datamem|data_ram[100][19]                     ;
+; 11:1               ; 8 bits    ; 56 LEs        ; 8 LEs                ; 48 LEs                 ; Yes        ; |pl_riscv_cpu|data_mem:datamem|data_ram[99][19]                      ;
+; 11:1               ; 8 bits    ; 56 LEs        ; 8 LEs                ; 48 LEs                 ; Yes        ; |pl_riscv_cpu|data_mem:datamem|data_ram[98][22]                      ;
+; 11:1               ; 8 bits    ; 56 LEs        ; 8 LEs                ; 48 LEs                 ; Yes        ; |pl_riscv_cpu|data_mem:datamem|data_ram[97][22]                      ;
+; 11:1               ; 8 bits    ; 56 LEs        ; 8 LEs                ; 48 LEs                 ; Yes        ; |pl_riscv_cpu|data_mem:datamem|data_ram[96][22]                      ;
+; 11:1               ; 8 bits    ; 56 LEs        ; 8 LEs                ; 48 LEs                 ; Yes        ; |pl_riscv_cpu|data_mem:datamem|data_ram[95][21]                      ;
+; 11:1               ; 8 bits    ; 56 LEs        ; 8 LEs                ; 48 LEs                 ; Yes        ; |pl_riscv_cpu|data_mem:datamem|data_ram[94][23]                      ;
+; 11:1               ; 8 bits    ; 56 LEs        ; 8 LEs                ; 48 LEs                 ; Yes        ; |pl_riscv_cpu|data_mem:datamem|data_ram[93][21]                      ;
+; 11:1               ; 8 bits    ; 56 LEs        ; 8 LEs                ; 48 LEs                 ; Yes        ; |pl_riscv_cpu|data_mem:datamem|data_ram[92][18]                      ;
+; 11:1               ; 8 bits    ; 56 LEs        ; 8 LEs                ; 48 LEs                 ; Yes        ; |pl_riscv_cpu|data_mem:datamem|data_ram[91][19]                      ;
+; 11:1               ; 8 bits    ; 56 LEs        ; 8 LEs                ; 48 LEs                 ; Yes        ; |pl_riscv_cpu|data_mem:datamem|data_ram[90][20]                      ;
+; 11:1               ; 8 bits    ; 56 LEs        ; 8 LEs                ; 48 LEs                 ; Yes        ; |pl_riscv_cpu|data_mem:datamem|data_ram[89][19]                      ;
+; 11:1               ; 8 bits    ; 56 LEs        ; 8 LEs                ; 48 LEs                 ; Yes        ; |pl_riscv_cpu|data_mem:datamem|data_ram[88][16]                      ;
+; 11:1               ; 8 bits    ; 56 LEs        ; 8 LEs                ; 48 LEs                 ; Yes        ; |pl_riscv_cpu|data_mem:datamem|data_ram[87][19]                      ;
+; 11:1               ; 8 bits    ; 56 LEs        ; 8 LEs                ; 48 LEs                 ; Yes        ; |pl_riscv_cpu|data_mem:datamem|data_ram[86][21]                      ;
+; 11:1               ; 8 bits    ; 56 LEs        ; 8 LEs                ; 48 LEs                 ; Yes        ; |pl_riscv_cpu|data_mem:datamem|data_ram[85][18]                      ;
+; 11:1               ; 8 bits    ; 56 LEs        ; 8 LEs                ; 48 LEs                 ; Yes        ; |pl_riscv_cpu|data_mem:datamem|data_ram[84][17]                      ;
+; 11:1               ; 8 bits    ; 56 LEs        ; 8 LEs                ; 48 LEs                 ; Yes        ; |pl_riscv_cpu|data_mem:datamem|data_ram[83][20]                      ;
+; 11:1               ; 8 bits    ; 56 LEs        ; 8 LEs                ; 48 LEs                 ; Yes        ; |pl_riscv_cpu|data_mem:datamem|data_ram[82][18]                      ;
+; 11:1               ; 8 bits    ; 56 LEs        ; 8 LEs                ; 48 LEs                 ; Yes        ; |pl_riscv_cpu|data_mem:datamem|data_ram[81][18]                      ;
+; 11:1               ; 8 bits    ; 56 LEs        ; 8 LEs                ; 48 LEs                 ; Yes        ; |pl_riscv_cpu|data_mem:datamem|data_ram[80][22]                      ;
+; 11:1               ; 8 bits    ; 56 LEs        ; 8 LEs                ; 48 LEs                 ; Yes        ; |pl_riscv_cpu|data_mem:datamem|data_ram[79][23]                      ;
+; 11:1               ; 8 bits    ; 56 LEs        ; 8 LEs                ; 48 LEs                 ; Yes        ; |pl_riscv_cpu|data_mem:datamem|data_ram[78][17]                      ;
+; 11:1               ; 8 bits    ; 56 LEs        ; 8 LEs                ; 48 LEs                 ; Yes        ; |pl_riscv_cpu|data_mem:datamem|data_ram[77][19]                      ;
+; 11:1               ; 8 bits    ; 56 LEs        ; 8 LEs                ; 48 LEs                 ; Yes        ; |pl_riscv_cpu|data_mem:datamem|data_ram[76][21]                      ;
+; 11:1               ; 8 bits    ; 56 LEs        ; 8 LEs                ; 48 LEs                 ; Yes        ; |pl_riscv_cpu|data_mem:datamem|data_ram[75][16]                      ;
+; 11:1               ; 8 bits    ; 56 LEs        ; 8 LEs                ; 48 LEs                 ; Yes        ; |pl_riscv_cpu|data_mem:datamem|data_ram[74][16]                      ;
+; 11:1               ; 8 bits    ; 56 LEs        ; 8 LEs                ; 48 LEs                 ; Yes        ; |pl_riscv_cpu|data_mem:datamem|data_ram[73][16]                      ;
+; 11:1               ; 8 bits    ; 56 LEs        ; 8 LEs                ; 48 LEs                 ; Yes        ; |pl_riscv_cpu|data_mem:datamem|data_ram[72][23]                      ;
+; 11:1               ; 8 bits    ; 56 LEs        ; 8 LEs                ; 48 LEs                 ; Yes        ; |pl_riscv_cpu|data_mem:datamem|data_ram[71][20]                      ;
+; 11:1               ; 8 bits    ; 56 LEs        ; 8 LEs                ; 48 LEs                 ; Yes        ; |pl_riscv_cpu|data_mem:datamem|data_ram[70][18]                      ;
+; 11:1               ; 8 bits    ; 56 LEs        ; 8 LEs                ; 48 LEs                 ; Yes        ; |pl_riscv_cpu|data_mem:datamem|data_ram[69][16]                      ;
+; 11:1               ; 8 bits    ; 56 LEs        ; 8 LEs                ; 48 LEs                 ; Yes        ; |pl_riscv_cpu|data_mem:datamem|data_ram[68][16]                      ;
+; 11:1               ; 8 bits    ; 56 LEs        ; 8 LEs                ; 48 LEs                 ; Yes        ; |pl_riscv_cpu|data_mem:datamem|data_ram[67][16]                      ;
+; 11:1               ; 8 bits    ; 56 LEs        ; 8 LEs                ; 48 LEs                 ; Yes        ; |pl_riscv_cpu|data_mem:datamem|data_ram[66][16]                      ;
+; 11:1               ; 8 bits    ; 56 LEs        ; 8 LEs                ; 48 LEs                 ; Yes        ; |pl_riscv_cpu|data_mem:datamem|data_ram[65][16]                      ;
+; 11:1               ; 8 bits    ; 56 LEs        ; 8 LEs                ; 48 LEs                 ; Yes        ; |pl_riscv_cpu|data_mem:datamem|data_ram[64][16]                      ;
+; 11:1               ; 8 bits    ; 56 LEs        ; 8 LEs                ; 48 LEs                 ; Yes        ; |pl_riscv_cpu|data_mem:datamem|data_ram[63][16]                      ;
+; 11:1               ; 8 bits    ; 56 LEs        ; 8 LEs                ; 48 LEs                 ; Yes        ; |pl_riscv_cpu|data_mem:datamem|data_ram[62][16]                      ;
+; 11:1               ; 8 bits    ; 56 LEs        ; 8 LEs                ; 48 LEs                 ; Yes        ; |pl_riscv_cpu|data_mem:datamem|data_ram[61][16]                      ;
+; 11:1               ; 8 bits    ; 56 LEs        ; 8 LEs                ; 48 LEs                 ; Yes        ; |pl_riscv_cpu|data_mem:datamem|data_ram[60][16]                      ;
+; 11:1               ; 8 bits    ; 56 LEs        ; 8 LEs                ; 48 LEs                 ; Yes        ; |pl_riscv_cpu|data_mem:datamem|data_ram[59][16]                      ;
+; 11:1               ; 8 bits    ; 56 LEs        ; 8 LEs                ; 48 LEs                 ; Yes        ; |pl_riscv_cpu|data_mem:datamem|data_ram[58][16]                      ;
+; 11:1               ; 8 bits    ; 56 LEs        ; 8 LEs                ; 48 LEs                 ; Yes        ; |pl_riscv_cpu|data_mem:datamem|data_ram[57][16]                      ;
+; 11:1               ; 8 bits    ; 56 LEs        ; 8 LEs                ; 48 LEs                 ; Yes        ; |pl_riscv_cpu|data_mem:datamem|data_ram[56][16]                      ;
+; 11:1               ; 8 bits    ; 56 LEs        ; 8 LEs                ; 48 LEs                 ; Yes        ; |pl_riscv_cpu|data_mem:datamem|data_ram[55][16]                      ;
+; 11:1               ; 8 bits    ; 56 LEs        ; 8 LEs                ; 48 LEs                 ; Yes        ; |pl_riscv_cpu|data_mem:datamem|data_ram[54][16]                      ;
+; 11:1               ; 8 bits    ; 56 LEs        ; 8 LEs                ; 48 LEs                 ; Yes        ; |pl_riscv_cpu|data_mem:datamem|data_ram[53][16]                      ;
+; 11:1               ; 8 bits    ; 56 LEs        ; 8 LEs                ; 48 LEs                 ; Yes        ; |pl_riscv_cpu|data_mem:datamem|data_ram[52][16]                      ;
+; 11:1               ; 8 bits    ; 56 LEs        ; 8 LEs                ; 48 LEs                 ; Yes        ; |pl_riscv_cpu|data_mem:datamem|data_ram[51][19]                      ;
+; 11:1               ; 8 bits    ; 56 LEs        ; 8 LEs                ; 48 LEs                 ; Yes        ; |pl_riscv_cpu|data_mem:datamem|data_ram[50][20]                      ;
+; 11:1               ; 8 bits    ; 56 LEs        ; 8 LEs                ; 48 LEs                 ; Yes        ; |pl_riscv_cpu|data_mem:datamem|data_ram[49][21]                      ;
+; 11:1               ; 8 bits    ; 56 LEs        ; 8 LEs                ; 48 LEs                 ; Yes        ; |pl_riscv_cpu|data_mem:datamem|data_ram[48][23]                      ;
+; 11:1               ; 8 bits    ; 56 LEs        ; 8 LEs                ; 48 LEs                 ; Yes        ; |pl_riscv_cpu|data_mem:datamem|data_ram[47][22]                      ;
+; 11:1               ; 8 bits    ; 56 LEs        ; 8 LEs                ; 48 LEs                 ; Yes        ; |pl_riscv_cpu|data_mem:datamem|data_ram[46][22]                      ;
+; 11:1               ; 8 bits    ; 56 LEs        ; 8 LEs                ; 48 LEs                 ; Yes        ; |pl_riscv_cpu|data_mem:datamem|data_ram[45][22]                      ;
+; 11:1               ; 8 bits    ; 56 LEs        ; 8 LEs                ; 48 LEs                 ; Yes        ; |pl_riscv_cpu|data_mem:datamem|data_ram[44][22]                      ;
+; 11:1               ; 8 bits    ; 56 LEs        ; 8 LEs                ; 48 LEs                 ; Yes        ; |pl_riscv_cpu|data_mem:datamem|data_ram[43][17]                      ;
+; 11:1               ; 8 bits    ; 56 LEs        ; 8 LEs                ; 48 LEs                 ; Yes        ; |pl_riscv_cpu|data_mem:datamem|data_ram[42][20]                      ;
+; 11:1               ; 8 bits    ; 56 LEs        ; 8 LEs                ; 48 LEs                 ; Yes        ; |pl_riscv_cpu|data_mem:datamem|data_ram[41][23]                      ;
+; 11:1               ; 8 bits    ; 56 LEs        ; 8 LEs                ; 48 LEs                 ; Yes        ; |pl_riscv_cpu|data_mem:datamem|data_ram[40][21]                      ;
+; 11:1               ; 8 bits    ; 56 LEs        ; 8 LEs                ; 48 LEs                 ; Yes        ; |pl_riscv_cpu|data_mem:datamem|data_ram[39][19]                      ;
+; 11:1               ; 8 bits    ; 56 LEs        ; 8 LEs                ; 48 LEs                 ; Yes        ; |pl_riscv_cpu|data_mem:datamem|data_ram[38][19]                      ;
+; 11:1               ; 8 bits    ; 56 LEs        ; 8 LEs                ; 48 LEs                 ; Yes        ; |pl_riscv_cpu|data_mem:datamem|data_ram[37][22]                      ;
+; 11:1               ; 8 bits    ; 56 LEs        ; 8 LEs                ; 48 LEs                 ; Yes        ; |pl_riscv_cpu|data_mem:datamem|data_ram[36][16]                      ;
+; 11:1               ; 8 bits    ; 56 LEs        ; 8 LEs                ; 48 LEs                 ; Yes        ; |pl_riscv_cpu|data_mem:datamem|data_ram[35][21]                      ;
+; 11:1               ; 8 bits    ; 56 LEs        ; 8 LEs                ; 48 LEs                 ; Yes        ; |pl_riscv_cpu|data_mem:datamem|data_ram[34][16]                      ;
+; 11:1               ; 8 bits    ; 56 LEs        ; 8 LEs                ; 48 LEs                 ; Yes        ; |pl_riscv_cpu|data_mem:datamem|data_ram[33][22]                      ;
+; 11:1               ; 8 bits    ; 56 LEs        ; 8 LEs                ; 48 LEs                 ; Yes        ; |pl_riscv_cpu|data_mem:datamem|data_ram[32][17]                      ;
+; 11:1               ; 8 bits    ; 56 LEs        ; 8 LEs                ; 48 LEs                 ; Yes        ; |pl_riscv_cpu|data_mem:datamem|data_ram[31][20]                      ;
+; 11:1               ; 8 bits    ; 56 LEs        ; 8 LEs                ; 48 LEs                 ; Yes        ; |pl_riscv_cpu|data_mem:datamem|data_ram[30][22]                      ;
+; 11:1               ; 8 bits    ; 56 LEs        ; 8 LEs                ; 48 LEs                 ; Yes        ; |pl_riscv_cpu|data_mem:datamem|data_ram[29][22]                      ;
+; 11:1               ; 8 bits    ; 56 LEs        ; 8 LEs                ; 48 LEs                 ; Yes        ; |pl_riscv_cpu|data_mem:datamem|data_ram[28][20]                      ;
+; 11:1               ; 8 bits    ; 56 LEs        ; 8 LEs                ; 48 LEs                 ; Yes        ; |pl_riscv_cpu|data_mem:datamem|data_ram[27][21]                      ;
+; 11:1               ; 8 bits    ; 56 LEs        ; 8 LEs                ; 48 LEs                 ; Yes        ; |pl_riscv_cpu|data_mem:datamem|data_ram[26][21]                      ;
+; 11:1               ; 8 bits    ; 56 LEs        ; 8 LEs                ; 48 LEs                 ; Yes        ; |pl_riscv_cpu|data_mem:datamem|data_ram[25][21]                      ;
+; 11:1               ; 8 bits    ; 56 LEs        ; 8 LEs                ; 48 LEs                 ; Yes        ; |pl_riscv_cpu|data_mem:datamem|data_ram[24][21]                      ;
+; 11:1               ; 8 bits    ; 56 LEs        ; 8 LEs                ; 48 LEs                 ; Yes        ; |pl_riscv_cpu|data_mem:datamem|data_ram[23][21]                      ;
+; 11:1               ; 8 bits    ; 56 LEs        ; 8 LEs                ; 48 LEs                 ; Yes        ; |pl_riscv_cpu|data_mem:datamem|data_ram[22][23]                      ;
+; 11:1               ; 8 bits    ; 56 LEs        ; 8 LEs                ; 48 LEs                 ; Yes        ; |pl_riscv_cpu|data_mem:datamem|data_ram[21][17]                      ;
+; 11:1               ; 8 bits    ; 56 LEs        ; 8 LEs                ; 48 LEs                 ; Yes        ; |pl_riscv_cpu|data_mem:datamem|data_ram[20][17]                      ;
+; 11:1               ; 8 bits    ; 56 LEs        ; 8 LEs                ; 48 LEs                 ; Yes        ; |pl_riscv_cpu|data_mem:datamem|data_ram[19][23]                      ;
+; 11:1               ; 8 bits    ; 56 LEs        ; 8 LEs                ; 48 LEs                 ; Yes        ; |pl_riscv_cpu|data_mem:datamem|data_ram[18][19]                      ;
+; 11:1               ; 8 bits    ; 56 LEs        ; 8 LEs                ; 48 LEs                 ; Yes        ; |pl_riscv_cpu|data_mem:datamem|data_ram[17][19]                      ;
+; 11:1               ; 8 bits    ; 56 LEs        ; 8 LEs                ; 48 LEs                 ; Yes        ; |pl_riscv_cpu|data_mem:datamem|data_ram[16][23]                      ;
+; 11:1               ; 8 bits    ; 56 LEs        ; 8 LEs                ; 48 LEs                 ; Yes        ; |pl_riscv_cpu|data_mem:datamem|data_ram[15][18]                      ;
+; 11:1               ; 8 bits    ; 56 LEs        ; 8 LEs                ; 48 LEs                 ; Yes        ; |pl_riscv_cpu|data_mem:datamem|data_ram[14][22]                      ;
+; 11:1               ; 8 bits    ; 56 LEs        ; 8 LEs                ; 48 LEs                 ; Yes        ; |pl_riscv_cpu|data_mem:datamem|data_ram[13][17]                      ;
+; 11:1               ; 8 bits    ; 56 LEs        ; 8 LEs                ; 48 LEs                 ; Yes        ; |pl_riscv_cpu|data_mem:datamem|data_ram[12][17]                      ;
+; 11:1               ; 8 bits    ; 56 LEs        ; 8 LEs                ; 48 LEs                 ; Yes        ; |pl_riscv_cpu|data_mem:datamem|data_ram[11][21]                      ;
+; 11:1               ; 8 bits    ; 56 LEs        ; 8 LEs                ; 48 LEs                 ; Yes        ; |pl_riscv_cpu|data_mem:datamem|data_ram[10][16]                      ;
+; 11:1               ; 8 bits    ; 56 LEs        ; 8 LEs                ; 48 LEs                 ; Yes        ; |pl_riscv_cpu|data_mem:datamem|data_ram[9][16]                       ;
+; 11:1               ; 8 bits    ; 56 LEs        ; 8 LEs                ; 48 LEs                 ; Yes        ; |pl_riscv_cpu|data_mem:datamem|data_ram[8][19]                       ;
+; 11:1               ; 8 bits    ; 56 LEs        ; 8 LEs                ; 48 LEs                 ; Yes        ; |pl_riscv_cpu|data_mem:datamem|data_ram[7][18]                       ;
+; 11:1               ; 8 bits    ; 56 LEs        ; 8 LEs                ; 48 LEs                 ; Yes        ; |pl_riscv_cpu|data_mem:datamem|data_ram[6][20]                       ;
+; 11:1               ; 8 bits    ; 56 LEs        ; 8 LEs                ; 48 LEs                 ; Yes        ; |pl_riscv_cpu|data_mem:datamem|data_ram[5][22]                       ;
+; 11:1               ; 8 bits    ; 56 LEs        ; 8 LEs                ; 48 LEs                 ; Yes        ; |pl_riscv_cpu|data_mem:datamem|data_ram[4][22]                       ;
+; 11:1               ; 8 bits    ; 56 LEs        ; 8 LEs                ; 48 LEs                 ; Yes        ; |pl_riscv_cpu|data_mem:datamem|data_ram[3][19]                       ;
+; 11:1               ; 8 bits    ; 56 LEs        ; 8 LEs                ; 48 LEs                 ; Yes        ; |pl_riscv_cpu|data_mem:datamem|data_ram[2][18]                       ;
+; 11:1               ; 8 bits    ; 56 LEs        ; 8 LEs                ; 48 LEs                 ; Yes        ; |pl_riscv_cpu|data_mem:datamem|data_ram[1][23]                       ;
+; 11:1               ; 8 bits    ; 56 LEs        ; 8 LEs                ; 48 LEs                 ; Yes        ; |pl_riscv_cpu|data_mem:datamem|data_ram[0][23]                       ;
+; 4:1                ; 32 bits   ; 64 LEs        ; 64 LEs               ; 0 LEs                  ; No         ; |pl_riscv_cpu|riscv_cpu:rvcpu|datapath:dp|mux4:resultmux|y[26]       ;
+; 3:1                ; 10 bits   ; 20 LEs        ; 20 LEs               ; 0 LEs                  ; No         ; |pl_riscv_cpu|riscv_cpu:rvcpu|datapath:dp|pl_reg_fd:plfd|InstrD      ;
+; 4:1                ; 16 bits   ; 32 LEs        ; 32 LEs               ; 0 LEs                  ; No         ; |pl_riscv_cpu|data_mem:datamem|Mux4145                               ;
+; 3:1                ; 32 bits   ; 64 LEs        ; 64 LEs               ; 0 LEs                  ; No         ; |pl_riscv_cpu|riscv_cpu:rvcpu|datapath:dp|mux3:forward_b|y[20]       ;
+; 3:1                ; 32 bits   ; 64 LEs        ; 64 LEs               ; 0 LEs                  ; No         ; |pl_riscv_cpu|riscv_cpu:rvcpu|datapath:dp|mux3:forward_a|y[10]       ;
+; 5:1                ; 7 bits    ; 21 LEs        ; 21 LEs               ; 0 LEs                  ; No         ; |pl_riscv_cpu|data_mem:datamem|Mux4153                               ;
+; 128:1              ; 25 bits   ; 2125 LEs      ; 2125 LEs             ; 0 LEs                  ; No         ; |pl_riscv_cpu|data_mem:datamem|Mux4128                               ;
+; 20:1               ; 7 bits    ; 91 LEs        ; 49 LEs               ; 42 LEs                 ; No         ; |pl_riscv_cpu|riscv_cpu:rvcpu|datapath:dp|alu:alu|Mux9               ;
+; 19:1               ; 8 bits    ; 96 LEs        ; 56 LEs               ; 40 LEs                 ; No         ; |pl_riscv_cpu|riscv_cpu:rvcpu|datapath:dp|alu:alu|Mux16              ;
+; 21:1               ; 4 bits    ; 56 LEs        ; 32 LEs               ; 24 LEs                 ; No         ; |pl_riscv_cpu|riscv_cpu:rvcpu|datapath:dp|alu:alu|Mux5               ;
+; 20:1               ; 4 bits    ; 52 LEs        ; 28 LEs               ; 24 LEs                 ; No         ; |pl_riscv_cpu|riscv_cpu:rvcpu|datapath:dp|alu:alu|Mux24              ;
+; 22:1               ; 2 bits    ; 28 LEs        ; 16 LEs               ; 12 LEs                 ; No         ; |pl_riscv_cpu|riscv_cpu:rvcpu|datapath:dp|alu:alu|Mux2               ;
+; 21:1               ; 2 bits    ; 28 LEs        ; 16 LEs               ; 12 LEs                 ; No         ; |pl_riscv_cpu|riscv_cpu:rvcpu|datapath:dp|alu:alu|Mux28              ;
+; 133:1              ; 7 bits    ; 616 LEs       ; 609 LEs              ; 7 LEs                  ; No         ; |pl_riscv_cpu|data_mem:datamem|Mux4163                               ;
++--------------------+-----------+---------------+----------------------+------------------------+------------+----------------------------------------------------------------------+
+
+
++-----------------------------------------------------------------------------------------------------------------------------+
+; Source assignments for riscv_cpu:rvcpu|datapath:dp|reg_file:rf|altsyncram:reg_file_arr_rtl_0|altsyncram_84i1:auto_generated ;
++---------------------------------+--------------------+------+---------------------------------------------------------------+
+; Assignment                      ; Value              ; From ; To                                                            ;
++---------------------------------+--------------------+------+---------------------------------------------------------------+
+; OPTIMIZE_POWER_DURING_SYNTHESIS ; NORMAL_COMPILATION ; -    ; -                                                             ;
++---------------------------------+--------------------+------+---------------------------------------------------------------+
+
+
++-----------------------------------------------------------------------------------------------------------------------------+
+; Source assignments for riscv_cpu:rvcpu|datapath:dp|reg_file:rf|altsyncram:reg_file_arr_rtl_1|altsyncram_84i1:auto_generated ;
++---------------------------------+--------------------+------+---------------------------------------------------------------+
+; Assignment                      ; Value              ; From ; To                                                            ;
++---------------------------------+--------------------+------+---------------------------------------------------------------+
+; OPTIMIZE_POWER_DURING_SYNTHESIS ; NORMAL_COMPILATION ; -    ; -                                                             ;
++---------------------------------+--------------------+------+---------------------------------------------------------------+
+
+
++-------------------------------------------------------------------------------------+
+; Parameter Settings for User Entity Instance: riscv_cpu:rvcpu|datapath:dp|mux2:pcmux ;
++----------------+-------+------------------------------------------------------------+
+; Parameter Name ; Value ; Type                                                       ;
++----------------+-------+------------------------------------------------------------+
+; WIDTH          ; 32    ; Signed Integer                                             ;
++----------------+-------+------------------------------------------------------------+
+Note: In order to hide this table in the UI and the text report file, please set the "Show Parameter Settings in Synthesis Report" option in "Analysis and Synthesis Settings -> More Settings" to "Off".
+
+
++---------------------------------------------------------------------------------------+
+; Parameter Settings for User Entity Instance: riscv_cpu:rvcpu|datapath:dp|mux2:jalrmux ;
++----------------+-------+--------------------------------------------------------------+
+; Parameter Name ; Value ; Type                                                         ;
++----------------+-------+--------------------------------------------------------------+
+; WIDTH          ; 32    ; Signed Integer                                               ;
++----------------+-------+--------------------------------------------------------------+
+Note: In order to hide this table in the UI and the text report file, please set the "Show Parameter Settings in Synthesis Report" option in "Analysis and Synthesis Settings -> More Settings" to "Off".
+
+
++-----------------------------------------------------------------------------------------+
+; Parameter Settings for User Entity Instance: riscv_cpu:rvcpu|datapath:dp|reset_ff:pcreg ;
++----------------+-------+----------------------------------------------------------------+
+; Parameter Name ; Value ; Type                                                           ;
++----------------+-------+----------------------------------------------------------------+
+; WIDTH          ; 32    ; Signed Integer                                                 ;
++----------------+-------+----------------------------------------------------------------+
+Note: In order to hide this table in the UI and the text report file, please set the "Show Parameter Settings in Synthesis Report" option in "Analysis and Synthesis Settings -> More Settings" to "Off".
+
+
++---------------------------------------------------------------------------------------+
+; Parameter Settings for User Entity Instance: riscv_cpu:rvcpu|datapath:dp|adder:pcadd4 ;
++----------------+-------+--------------------------------------------------------------+
+; Parameter Name ; Value ; Type                                                         ;
++----------------+-------+--------------------------------------------------------------+
+; WIDTH          ; 32    ; Signed Integer                                               ;
++----------------+-------+--------------------------------------------------------------+
+Note: In order to hide this table in the UI and the text report file, please set the "Show Parameter Settings in Synthesis Report" option in "Analysis and Synthesis Settings -> More Settings" to "Off".
+
+
++--------------------------------------------------------------------------------------+
+; Parameter Settings for User Entity Instance: riscv_cpu:rvcpu|datapath:dp|reg_file:rf ;
++----------------+-------+-------------------------------------------------------------+
+; Parameter Name ; Value ; Type                                                        ;
++----------------+-------+-------------------------------------------------------------+
+; DATA_WIDTH     ; 32    ; Signed Integer                                              ;
++----------------+-------+-------------------------------------------------------------+
+Note: In order to hide this table in the UI and the text report file, please set the "Show Parameter Settings in Synthesis Report" option in "Analysis and Synthesis Settings -> More Settings" to "Off".
+
+
++-----------------------------------------------------------------------------------------+
+; Parameter Settings for User Entity Instance: riscv_cpu:rvcpu|datapath:dp|mux3:forward_a ;
++----------------+-------+----------------------------------------------------------------+
+; Parameter Name ; Value ; Type                                                           ;
++----------------+-------+----------------------------------------------------------------+
+; WIDTH          ; 32    ; Signed Integer                                                 ;
++----------------+-------+----------------------------------------------------------------+
+Note: In order to hide this table in the UI and the text report file, please set the "Show Parameter Settings in Synthesis Report" option in "Analysis and Synthesis Settings -> More Settings" to "Off".
+
+
++-----------------------------------------------------------------------------------------+
+; Parameter Settings for User Entity Instance: riscv_cpu:rvcpu|datapath:dp|mux3:forward_b ;
++----------------+-------+----------------------------------------------------------------+
+; Parameter Name ; Value ; Type                                                           ;
++----------------+-------+----------------------------------------------------------------+
+; WIDTH          ; 32    ; Signed Integer                                                 ;
++----------------+-------+----------------------------------------------------------------+
+Note: In order to hide this table in the UI and the text report file, please set the "Show Parameter Settings in Synthesis Report" option in "Analysis and Synthesis Settings -> More Settings" to "Off".
+
+
++----------------------------------------------------------------------------------------+
+; Parameter Settings for User Entity Instance: riscv_cpu:rvcpu|datapath:dp|mux2:srcb_mux ;
++----------------+-------+---------------------------------------------------------------+
+; Parameter Name ; Value ; Type                                                          ;
++----------------+-------+---------------------------------------------------------------+
+; WIDTH          ; 32    ; Signed Integer                                                ;
++----------------+-------+---------------------------------------------------------------+
+Note: In order to hide this table in the UI and the text report file, please set the "Show Parameter Settings in Synthesis Report" option in "Analysis and Synthesis Settings -> More Settings" to "Off".
+
+
++----------------------------------------------------------------------------------+
+; Parameter Settings for User Entity Instance: riscv_cpu:rvcpu|datapath:dp|alu:alu ;
++----------------+-------+---------------------------------------------------------+
+; Parameter Name ; Value ; Type                                                    ;
++----------------+-------+---------------------------------------------------------+
+; WIDTH          ; 32    ; Signed Integer                                          ;
++----------------+-------+---------------------------------------------------------+
+Note: In order to hide this table in the UI and the text report file, please set the "Show Parameter Settings in Synthesis Report" option in "Analysis and Synthesis Settings -> More Settings" to "Off".
+
+
++---------------------------------------------------------------------------------------------+
+; Parameter Settings for User Entity Instance: riscv_cpu:rvcpu|datapath:dp|adder:branch_adder ;
++----------------+-------+--------------------------------------------------------------------+
+; Parameter Name ; Value ; Type                                                               ;
++----------------+-------+--------------------------------------------------------------------+
+; WIDTH          ; 32    ; Signed Integer                                                     ;
++----------------+-------+--------------------------------------------------------------------+
+Note: In order to hide this table in the UI and the text report file, please set the "Show Parameter Settings in Synthesis Report" option in "Analysis and Synthesis Settings -> More Settings" to "Off".
+
+
++-----------------------------------------------------------------------------------------+
+; Parameter Settings for User Entity Instance: riscv_cpu:rvcpu|datapath:dp|mux4:resultmux ;
++----------------+-------+----------------------------------------------------------------+
+; Parameter Name ; Value ; Type                                                           ;
++----------------+-------+----------------------------------------------------------------+
+; WIDTH          ; 32    ; Signed Integer                                                 ;
++----------------+-------+----------------------------------------------------------------+
+Note: In order to hide this table in the UI and the text report file, please set the "Show Parameter Settings in Synthesis Report" option in "Analysis and Synthesis Settings -> More Settings" to "Off".
+
+
++-----------------------------------------------------------------+
+; Parameter Settings for User Entity Instance: instr_mem:instrmem ;
++----------------+-------+----------------------------------------+
+; Parameter Name ; Value ; Type                                   ;
++----------------+-------+----------------------------------------+
+; DATA_WIDTH     ; 32    ; Signed Integer                         ;
+; ADDR_WIDTH     ; 32    ; Signed Integer                         ;
+; MEM_SIZE       ; 1024  ; Signed Integer                         ;
++----------------+-------+----------------------------------------+
+Note: In order to hide this table in the UI and the text report file, please set the "Show Parameter Settings in Synthesis Report" option in "Analysis and Synthesis Settings -> More Settings" to "Off".
+
+
++---------------------------------------------------------------+
+; Parameter Settings for User Entity Instance: data_mem:datamem ;
++----------------+-------+--------------------------------------+
+; Parameter Name ; Value ; Type                                 ;
++----------------+-------+--------------------------------------+
+; DATA_WIDTH     ; 32    ; Signed Integer                       ;
+; ADDR_WIDTH     ; 32    ; Signed Integer                       ;
+; MEM_SIZE       ; 128   ; Signed Integer                       ;
++----------------+-------+--------------------------------------+
+Note: In order to hide this table in the UI and the text report file, please set the "Show Parameter Settings in Synthesis Report" option in "Analysis and Synthesis Settings -> More Settings" to "Off".
+
+
++------------------------------------------------------------------------------------------------------------------------+
+; Parameter Settings for Inferred Entity Instance: riscv_cpu:rvcpu|datapath:dp|reg_file:rf|altsyncram:reg_file_arr_rtl_0 ;
++------------------------------------+------------------------------------------------+----------------------------------+
+; Parameter Name                     ; Value                                          ; Type                             ;
++------------------------------------+------------------------------------------------+----------------------------------+
+; BYTE_SIZE_BLOCK                    ; 8                                              ; Untyped                          ;
+; AUTO_CARRY_CHAINS                  ; ON                                             ; AUTO_CARRY                       ;
+; IGNORE_CARRY_BUFFERS               ; OFF                                            ; IGNORE_CARRY                     ;
+; AUTO_CASCADE_CHAINS                ; ON                                             ; AUTO_CASCADE                     ;
+; IGNORE_CASCADE_BUFFERS             ; OFF                                            ; IGNORE_CASCADE                   ;
+; WIDTH_BYTEENA                      ; 1                                              ; Untyped                          ;
+; OPERATION_MODE                     ; DUAL_PORT                                      ; Untyped                          ;
+; WIDTH_A                            ; 32                                             ; Untyped                          ;
+; WIDTHAD_A                          ; 5                                              ; Untyped                          ;
+; NUMWORDS_A                         ; 32                                             ; Untyped                          ;
+; OUTDATA_REG_A                      ; UNREGISTERED                                   ; Untyped                          ;
+; ADDRESS_ACLR_A                     ; NONE                                           ; Untyped                          ;
+; OUTDATA_ACLR_A                     ; NONE                                           ; Untyped                          ;
+; WRCONTROL_ACLR_A                   ; NONE                                           ; Untyped                          ;
+; INDATA_ACLR_A                      ; NONE                                           ; Untyped                          ;
+; BYTEENA_ACLR_A                     ; NONE                                           ; Untyped                          ;
+; WIDTH_B                            ; 32                                             ; Untyped                          ;
+; WIDTHAD_B                          ; 5                                              ; Untyped                          ;
+; NUMWORDS_B                         ; 32                                             ; Untyped                          ;
+; INDATA_REG_B                       ; CLOCK1                                         ; Untyped                          ;
+; WRCONTROL_WRADDRESS_REG_B          ; CLOCK1                                         ; Untyped                          ;
+; RDCONTROL_REG_B                    ; CLOCK1                                         ; Untyped                          ;
+; ADDRESS_REG_B                      ; CLOCK1                                         ; Untyped                          ;
+; OUTDATA_REG_B                      ; UNREGISTERED                                   ; Untyped                          ;
+; BYTEENA_REG_B                      ; CLOCK1                                         ; Untyped                          ;
+; INDATA_ACLR_B                      ; NONE                                           ; Untyped                          ;
+; WRCONTROL_ACLR_B                   ; NONE                                           ; Untyped                          ;
+; ADDRESS_ACLR_B                     ; NONE                                           ; Untyped                          ;
+; OUTDATA_ACLR_B                     ; NONE                                           ; Untyped                          ;
+; RDCONTROL_ACLR_B                   ; NONE                                           ; Untyped                          ;
+; BYTEENA_ACLR_B                     ; NONE                                           ; Untyped                          ;
+; WIDTH_BYTEENA_A                    ; 1                                              ; Untyped                          ;
+; WIDTH_BYTEENA_B                    ; 1                                              ; Untyped                          ;
+; RAM_BLOCK_TYPE                     ; AUTO                                           ; Untyped                          ;
+; BYTE_SIZE                          ; 8                                              ; Untyped                          ;
+; READ_DURING_WRITE_MODE_MIXED_PORTS ; DONT_CARE                                      ; Untyped                          ;
+; READ_DURING_WRITE_MODE_PORT_A      ; NEW_DATA_NO_NBE_READ                           ; Untyped                          ;
+; READ_DURING_WRITE_MODE_PORT_B      ; NEW_DATA_NO_NBE_READ                           ; Untyped                          ;
+; INIT_FILE                          ; db/pl_riscv_cpu.ram0_reg_file_c5668544.hdl.mif ; Untyped                          ;
+; INIT_FILE_LAYOUT                   ; PORT_A                                         ; Untyped                          ;
+; MAXIMUM_DEPTH                      ; 0                                              ; Untyped                          ;
+; CLOCK_ENABLE_INPUT_A               ; NORMAL                                         ; Untyped                          ;
+; CLOCK_ENABLE_INPUT_B               ; NORMAL                                         ; Untyped                          ;
+; CLOCK_ENABLE_OUTPUT_A              ; NORMAL                                         ; Untyped                          ;
+; CLOCK_ENABLE_OUTPUT_B              ; NORMAL                                         ; Untyped                          ;
+; CLOCK_ENABLE_CORE_A                ; USE_INPUT_CLKEN                                ; Untyped                          ;
+; CLOCK_ENABLE_CORE_B                ; USE_INPUT_CLKEN                                ; Untyped                          ;
+; ENABLE_ECC                         ; FALSE                                          ; Untyped                          ;
+; ECC_PIPELINE_STAGE_ENABLED         ; FALSE                                          ; Untyped                          ;
+; WIDTH_ECCSTATUS                    ; 3                                              ; Untyped                          ;
+; DEVICE_FAMILY                      ; Cyclone IV E                                   ; Untyped                          ;
+; CBXI_PARAMETER                     ; altsyncram_84i1                                ; Untyped                          ;
++------------------------------------+------------------------------------------------+----------------------------------+
+Note: In order to hide this table in the UI and the text report file, please set the "Show Parameter Settings in Synthesis Report" option in "Analysis and Synthesis Settings -> More Settings" to "Off".
+
+
++------------------------------------------------------------------------------------------------------------------------+
+; Parameter Settings for Inferred Entity Instance: riscv_cpu:rvcpu|datapath:dp|reg_file:rf|altsyncram:reg_file_arr_rtl_1 ;
++------------------------------------+------------------------------------------------+----------------------------------+
+; Parameter Name                     ; Value                                          ; Type                             ;
++------------------------------------+------------------------------------------------+----------------------------------+
+; BYTE_SIZE_BLOCK                    ; 8                                              ; Untyped                          ;
+; AUTO_CARRY_CHAINS                  ; ON                                             ; AUTO_CARRY                       ;
+; IGNORE_CARRY_BUFFERS               ; OFF                                            ; IGNORE_CARRY                     ;
+; AUTO_CASCADE_CHAINS                ; ON                                             ; AUTO_CASCADE                     ;
+; IGNORE_CASCADE_BUFFERS             ; OFF                                            ; IGNORE_CASCADE                   ;
+; WIDTH_BYTEENA                      ; 1                                              ; Untyped                          ;
+; OPERATION_MODE                     ; DUAL_PORT                                      ; Untyped                          ;
+; WIDTH_A                            ; 32                                             ; Untyped                          ;
+; WIDTHAD_A                          ; 5                                              ; Untyped                          ;
+; NUMWORDS_A                         ; 32                                             ; Untyped                          ;
+; OUTDATA_REG_A                      ; UNREGISTERED                                   ; Untyped                          ;
+; ADDRESS_ACLR_A                     ; NONE                                           ; Untyped                          ;
+; OUTDATA_ACLR_A                     ; NONE                                           ; Untyped                          ;
+; WRCONTROL_ACLR_A                   ; NONE                                           ; Untyped                          ;
+; INDATA_ACLR_A                      ; NONE                                           ; Untyped                          ;
+; BYTEENA_ACLR_A                     ; NONE                                           ; Untyped                          ;
+; WIDTH_B                            ; 32                                             ; Untyped                          ;
+; WIDTHAD_B                          ; 5                                              ; Untyped                          ;
+; NUMWORDS_B                         ; 32                                             ; Untyped                          ;
+; INDATA_REG_B                       ; CLOCK1                                         ; Untyped                          ;
+; WRCONTROL_WRADDRESS_REG_B          ; CLOCK1                                         ; Untyped                          ;
+; RDCONTROL_REG_B                    ; CLOCK1                                         ; Untyped                          ;
+; ADDRESS_REG_B                      ; CLOCK1                                         ; Untyped                          ;
+; OUTDATA_REG_B                      ; UNREGISTERED                                   ; Untyped                          ;
+; BYTEENA_REG_B                      ; CLOCK1                                         ; Untyped                          ;
+; INDATA_ACLR_B                      ; NONE                                           ; Untyped                          ;
+; WRCONTROL_ACLR_B                   ; NONE                                           ; Untyped                          ;
+; ADDRESS_ACLR_B                     ; NONE                                           ; Untyped                          ;
+; OUTDATA_ACLR_B                     ; NONE                                           ; Untyped                          ;
+; RDCONTROL_ACLR_B                   ; NONE                                           ; Untyped                          ;
+; BYTEENA_ACLR_B                     ; NONE                                           ; Untyped                          ;
+; WIDTH_BYTEENA_A                    ; 1                                              ; Untyped                          ;
+; WIDTH_BYTEENA_B                    ; 1                                              ; Untyped                          ;
+; RAM_BLOCK_TYPE                     ; AUTO                                           ; Untyped                          ;
+; BYTE_SIZE                          ; 8                                              ; Untyped                          ;
+; READ_DURING_WRITE_MODE_MIXED_PORTS ; DONT_CARE                                      ; Untyped                          ;
+; READ_DURING_WRITE_MODE_PORT_A      ; NEW_DATA_NO_NBE_READ                           ; Untyped                          ;
+; READ_DURING_WRITE_MODE_PORT_B      ; NEW_DATA_NO_NBE_READ                           ; Untyped                          ;
+; INIT_FILE                          ; db/pl_riscv_cpu.ram0_reg_file_c5668544.hdl.mif ; Untyped                          ;
+; INIT_FILE_LAYOUT                   ; PORT_A                                         ; Untyped                          ;
+; MAXIMUM_DEPTH                      ; 0                                              ; Untyped                          ;
+; CLOCK_ENABLE_INPUT_A               ; NORMAL                                         ; Untyped                          ;
+; CLOCK_ENABLE_INPUT_B               ; NORMAL                                         ; Untyped                          ;
+; CLOCK_ENABLE_OUTPUT_A              ; NORMAL                                         ; Untyped                          ;
+; CLOCK_ENABLE_OUTPUT_B              ; NORMAL                                         ; Untyped                          ;
+; CLOCK_ENABLE_CORE_A                ; USE_INPUT_CLKEN                                ; Untyped                          ;
+; CLOCK_ENABLE_CORE_B                ; USE_INPUT_CLKEN                                ; Untyped                          ;
+; ENABLE_ECC                         ; FALSE                                          ; Untyped                          ;
+; ECC_PIPELINE_STAGE_ENABLED         ; FALSE                                          ; Untyped                          ;
+; WIDTH_ECCSTATUS                    ; 3                                              ; Untyped                          ;
+; DEVICE_FAMILY                      ; Cyclone IV E                                   ; Untyped                          ;
+; CBXI_PARAMETER                     ; altsyncram_84i1                                ; Untyped                          ;
++------------------------------------+------------------------------------------------+----------------------------------+
+Note: In order to hide this table in the UI and the text report file, please set the "Show Parameter Settings in Synthesis Report" option in "Analysis and Synthesis Settings -> More Settings" to "Off".
+
+
++-------------------------------------------------------------------------------------------------------------------+
+; altsyncram Parameter Settings by Entity Instance                                                                  ;
++-------------------------------------------+-----------------------------------------------------------------------+
+; Name                                      ; Value                                                                 ;
++-------------------------------------------+-----------------------------------------------------------------------+
+; Number of entity instances                ; 2                                                                     ;
+; Entity Instance                           ; riscv_cpu:rvcpu|datapath:dp|reg_file:rf|altsyncram:reg_file_arr_rtl_0 ;
+;     -- OPERATION_MODE                     ; DUAL_PORT                                                             ;
+;     -- WIDTH_A                            ; 32                                                                    ;
+;     -- NUMWORDS_A                         ; 32                                                                    ;
+;     -- OUTDATA_REG_A                      ; UNREGISTERED                                                          ;
+;     -- WIDTH_B                            ; 32                                                                    ;
+;     -- NUMWORDS_B                         ; 32                                                                    ;
+;     -- ADDRESS_REG_B                      ; CLOCK1                                                                ;
+;     -- OUTDATA_REG_B                      ; UNREGISTERED                                                          ;
+;     -- RAM_BLOCK_TYPE                     ; AUTO                                                                  ;
+;     -- READ_DURING_WRITE_MODE_MIXED_PORTS ; DONT_CARE                                                             ;
+; Entity Instance                           ; riscv_cpu:rvcpu|datapath:dp|reg_file:rf|altsyncram:reg_file_arr_rtl_1 ;
+;     -- OPERATION_MODE                     ; DUAL_PORT                                                             ;
+;     -- WIDTH_A                            ; 32                                                                    ;
+;     -- NUMWORDS_A                         ; 32                                                                    ;
+;     -- OUTDATA_REG_A                      ; UNREGISTERED                                                          ;
+;     -- WIDTH_B                            ; 32                                                                    ;
+;     -- NUMWORDS_B                         ; 32                                                                    ;
+;     -- ADDRESS_REG_B                      ; CLOCK1                                                                ;
+;     -- OUTDATA_REG_B                      ; UNREGISTERED                                                          ;
+;     -- RAM_BLOCK_TYPE                     ; AUTO                                                                  ;
+;     -- READ_DURING_WRITE_MODE_MIXED_PORTS ; DONT_CARE                                                             ;
++-------------------------------------------+-----------------------------------------------------------------------+
+
+
++--------------------------------------------------------------------------------------------------------------------+
+; Port Connectivity Checks: "riscv_cpu:rvcpu|datapath:dp|pl_reg_mw:plmw"                                             ;
++----------+--------+----------+-------------------------------------------------------------------------------------+
+; Port     ; Type   ; Severity ; Details                                                                             ;
++----------+--------+----------+-------------------------------------------------------------------------------------+
+; IsAuipcW ; Output ; Info     ; Connected to dangling logic. Logic that only feeds a dangling port will be removed. ;
++----------+--------+----------+-------------------------------------------------------------------------------------+
+
+
++----------------------------------------------------------------------------------------------------------------+
+; Port Connectivity Checks: "riscv_cpu:rvcpu|datapath:dp|alu:alu"                                                ;
++------+--------+----------+-------------------------------------------------------------------------------------+
+; Port ; Type   ; Severity ; Details                                                                             ;
++------+--------+----------+-------------------------------------------------------------------------------------+
+; zero ; Output ; Info     ; Connected to dangling logic. Logic that only feeds a dangling port will be removed. ;
++------+--------+----------+-------------------------------------------------------------------------------------+
+
+
++----------------------------------------------------------------------+
+; Port Connectivity Checks: "riscv_cpu:rvcpu|datapath:dp|adder:pcadd4" ;
++----------+-------+----------+----------------------------------------+
+; Port     ; Type  ; Severity ; Details                                ;
++----------+-------+----------+----------------------------------------+
+; b[31..3] ; Input ; Info     ; Stuck at GND                           ;
+; b[1..0]  ; Input ; Info     ; Stuck at GND                           ;
+; b[2]     ; Input ; Info     ; Stuck at VCC                           ;
++----------+-------+----------+----------------------------------------+
+
+
++----------------------------------------------------------------------+
+; Port Connectivity Checks: "riscv_cpu:rvcpu|datapath:dp|mux2:jalrmux" ;
++-------+-------+----------+-------------------------------------------+
+; Port  ; Type  ; Severity ; Details                                   ;
++-------+-------+----------+-------------------------------------------+
+; d1[0] ; Input ; Info     ; Stuck at GND                              ;
++-------+-------+----------+-------------------------------------------+
+
+
++--------------------------------------------------------------------------------------------------------------------+
+; Port Connectivity Checks: "riscv_cpu:rvcpu|controller:c"                                                           ;
++----------+--------+----------+-------------------------------------------------------------------------------------+
+; Port     ; Type   ; Severity ; Details                                                                             ;
++----------+--------+----------+-------------------------------------------------------------------------------------+
+; MemWrite ; Output ; Info     ; Connected to dangling logic. Logic that only feeds a dangling port will be removed. ;
++----------+--------+----------+-------------------------------------------------------------------------------------+
+
+
++-----------------------------------------------------+
+; Post-Synthesis Netlist Statistics for Top Partition ;
++-----------------------+-----------------------------+
+; Type                  ; Count                       ;
++-----------------------+-----------------------------+
+; boundary_port         ; 292                         ;
+; cycloneiii_ff         ; 4718                        ;
+;     ENA               ; 4179                        ;
+;     ENA SCLR          ; 2                           ;
+;     ENA SCLR SLD      ; 30                          ;
+;     SCLR              ; 58                          ;
+;     plain             ; 449                         ;
+; cycloneiii_lcell_comb ; 7574                        ;
+;     arith             ; 245                         ;
+;         2 data inputs ; 59                          ;
+;         3 data inputs ; 186                         ;
+;     normal            ; 7329                        ;
+;         1 data inputs ; 3                           ;
+;         2 data inputs ; 449                         ;
+;         3 data inputs ; 688                         ;
+;         4 data inputs ; 6189                        ;
+; cycloneiii_ram_block  ; 64                          ;
+;                       ;                             ;
+; Max LUT depth         ; 24.00                       ;
+; Average LUT depth     ; 15.66                       ;
++-----------------------+-----------------------------+
+
+
++-------------------------------+
+; Elapsed Time Per Partition    ;
++----------------+--------------+
+; Partition Name ; Elapsed Time ;
++----------------+--------------+
+; Top            ; 00:00:47     ;
++----------------+--------------+
+
+
++-------------------------------+
+; Analysis & Synthesis Messages ;
++-------------------------------+
+Info: *******************************************************************
+Info: Running Quartus Prime Analysis & Synthesis
+    Info: Version 20.1.1 Build 720 11/11/2020 SJ Lite Edition
+    Info: Processing started: Fri Oct 30 20:28:05 2026
+Info: Command: quartus_map --read_settings_files=on --write_settings_files=off pl_riscv_cpu -c pl_riscv_cpu
+Warning (18236): Number of processors has not been specified which may cause overloading on shared machines.  Set the global assignment NUM_PARALLEL_PROCESSORS in your QSF to an appropriate value for best performance.
+Info (20030): Parallel compilation is enabled and will use 16 of the 16 processors detected
+Info (12021): Found 1 design units, including 1 entities, in source file code/pl_riscv_cpu.v
+    Info (12023): Found entity 1: pl_riscv_cpu File: C:/Users/VISAGAN H T/eYRC_26-27_Logic-Quest_clean/Task_3/Task_3B/task3b_pl_riscv_cpu/code/pl_riscv_cpu.v Line: 4
+Info (12021): Found 1 design units, including 1 entities, in source file code/riscv_cpu.v
+    Info (12023): Found entity 1: riscv_cpu File: C:/Users/VISAGAN H T/eYRC_26-27_Logic-Quest_clean/Task_3/Task_3B/task3b_pl_riscv_cpu/code/riscv_cpu.v Line: 3
+Info (12021): Found 1 design units, including 1 entities, in source file code/instr_mem.v
+    Info (12023): Found entity 1: instr_mem File: C:/Users/VISAGAN H T/eYRC_26-27_Logic-Quest_clean/Task_3/Task_3B/task3b_pl_riscv_cpu/code/instr_mem.v Line: 4
+Info (12021): Found 1 design units, including 1 entities, in source file code/data_mem.v
+    Info (12023): Found entity 1: data_mem File: C:/Users/VISAGAN H T/eYRC_26-27_Logic-Quest_clean/Task_3/Task_3B/task3b_pl_riscv_cpu/code/data_mem.v Line: 1
+Info (12021): Found 1 design units, including 1 entities, in source file code/components/hazard_unit.v
+    Info (12023): Found entity 1: hazard_unit File: C:/Users/VISAGAN H T/eYRC_26-27_Logic-Quest_clean/Task_3/Task_3B/task3b_pl_riscv_cpu/code/components/hazard_unit.v Line: 2
+Info (12021): Found 1 design units, including 1 entities, in source file code/components/pl_reg_em.v
+    Info (12023): Found entity 1: pl_reg_em File: C:/Users/VISAGAN H T/eYRC_26-27_Logic-Quest_clean/Task_3/Task_3B/task3b_pl_riscv_cpu/code/components/pl_reg_em.v Line: 2
+Info (12021): Found 1 design units, including 1 entities, in source file code/components/pl_reg_de.v
+    Info (12023): Found entity 1: pl_reg_de File: C:/Users/VISAGAN H T/eYRC_26-27_Logic-Quest_clean/Task_3/Task_3B/task3b_pl_riscv_cpu/code/components/pl_reg_de.v Line: 2
+Info (12021): Found 1 design units, including 1 entities, in source file code/components/pl_reg_mw.v
+    Info (12023): Found entity 1: pl_reg_mw File: C:/Users/VISAGAN H T/eYRC_26-27_Logic-Quest_clean/Task_3/Task_3B/task3b_pl_riscv_cpu/code/components/pl_reg_mw.v Line: 1
+Info (12021): Found 1 design units, including 1 entities, in source file code/components/pl_reg_fd.v
+    Info (12023): Found entity 1: pl_reg_fd File: C:/Users/VISAGAN H T/eYRC_26-27_Logic-Quest_clean/Task_3/Task_3B/task3b_pl_riscv_cpu/code/components/pl_reg_fd.v Line: 2
+Info (12021): Found 1 design units, including 1 entities, in source file code/components/branching_unit.v
+    Info (12023): Found entity 1: branching_unit File: C:/Users/VISAGAN H T/eYRC_26-27_Logic-Quest_clean/Task_3/Task_3B/task3b_pl_riscv_cpu/code/components/branching_unit.v Line: 4
+Info (12021): Found 1 design units, including 1 entities, in source file code/components/reset_ff.v
+    Info (12023): Found entity 1: reset_ff File: C:/Users/VISAGAN H T/eYRC_26-27_Logic-Quest_clean/Task_3/Task_3B/task3b_pl_riscv_cpu/code/components/reset_ff.v Line: 4
+Info (12021): Found 1 design units, including 1 entities, in source file code/components/reg_file.v
+    Info (12023): Found entity 1: reg_file File: C:/Users/VISAGAN H T/eYRC_26-27_Logic-Quest_clean/Task_3/Task_3B/task3b_pl_riscv_cpu/code/components/reg_file.v Line: 2
+Info (12021): Found 1 design units, including 1 entities, in source file code/components/mux4.v
+    Info (12023): Found entity 1: mux4 File: C:/Users/VISAGAN H T/eYRC_26-27_Logic-Quest_clean/Task_3/Task_3B/task3b_pl_riscv_cpu/code/components/mux4.v Line: 4
+Info (12021): Found 1 design units, including 1 entities, in source file code/components/mux3.v
+    Info (12023): Found entity 1: mux3 File: C:/Users/VISAGAN H T/eYRC_26-27_Logic-Quest_clean/Task_3/Task_3B/task3b_pl_riscv_cpu/code/components/mux3.v Line: 4
+Info (12021): Found 1 design units, including 1 entities, in source file code/components/mux2.v
+    Info (12023): Found entity 1: mux2 File: C:/Users/VISAGAN H T/eYRC_26-27_Logic-Quest_clean/Task_3/Task_3B/task3b_pl_riscv_cpu/code/components/mux2.v Line: 4
+Info (12021): Found 1 design units, including 1 entities, in source file code/components/main_decoder.v
+    Info (12023): Found entity 1: main_decoder File: C:/Users/VISAGAN H T/eYRC_26-27_Logic-Quest_clean/Task_3/Task_3B/task3b_pl_riscv_cpu/code/components/main_decoder.v Line: 4
+Info (12021): Found 1 design units, including 1 entities, in source file code/components/imm_extend.v
+    Info (12023): Found entity 1: imm_extend File: C:/Users/VISAGAN H T/eYRC_26-27_Logic-Quest_clean/Task_3/Task_3B/task3b_pl_riscv_cpu/code/components/imm_extend.v Line: 2
+Info (12021): Found 1 design units, including 1 entities, in source file code/components/datapath.v
+    Info (12023): Found entity 1: datapath File: C:/Users/VISAGAN H T/eYRC_26-27_Logic-Quest_clean/Task_3/Task_3B/task3b_pl_riscv_cpu/code/components/datapath.v Line: 3
+Info (12021): Found 1 design units, including 1 entities, in source file code/components/controller.v
+    Info (12023): Found entity 1: controller File: C:/Users/VISAGAN H T/eYRC_26-27_Logic-Quest_clean/Task_3/Task_3B/task3b_pl_riscv_cpu/code/components/controller.v Line: 4
+Info (12021): Found 1 design units, including 1 entities, in source file code/components/alu_decoder.v
+    Info (12023): Found entity 1: alu_decoder File: C:/Users/VISAGAN H T/eYRC_26-27_Logic-Quest_clean/Task_3/Task_3B/task3b_pl_riscv_cpu/code/components/alu_decoder.v Line: 2
+Info (12021): Found 1 design units, including 1 entities, in source file code/components/alu.v
+    Info (12023): Found entity 1: alu File: C:/Users/VISAGAN H T/eYRC_26-27_Logic-Quest_clean/Task_3/Task_3B/task3b_pl_riscv_cpu/code/components/alu.v Line: 2
+Info (12021): Found 1 design units, including 1 entities, in source file code/components/adder.v
+    Info (12023): Found entity 1: adder File: C:/Users/VISAGAN H T/eYRC_26-27_Logic-Quest_clean/Task_3/Task_3B/task3b_pl_riscv_cpu/code/components/adder.v Line: 4
+Info (12127): Elaborating entity "pl_riscv_cpu" for the top level hierarchy
+Info (12128): Elaborating entity "riscv_cpu" for hierarchy "riscv_cpu:rvcpu" File: C:/Users/VISAGAN H T/eYRC_26-27_Logic-Quest_clean/Task_3/Task_3B/task3b_pl_riscv_cpu/code/pl_riscv_cpu.v Line: 22
+Info (12128): Elaborating entity "controller" for hierarchy "riscv_cpu:rvcpu|controller:c" File: C:/Users/VISAGAN H T/eYRC_26-27_Logic-Quest_clean/Task_3/Task_3B/task3b_pl_riscv_cpu/code/riscv_cpu.v Line: 27
+Info (12128): Elaborating entity "main_decoder" for hierarchy "riscv_cpu:rvcpu|controller:c|main_decoder:md" File: C:/Users/VISAGAN H T/eYRC_26-27_Logic-Quest_clean/Task_3/Task_3B/task3b_pl_riscv_cpu/code/components/controller.v Line: 19
+Info (12128): Elaborating entity "alu_decoder" for hierarchy "riscv_cpu:rvcpu|controller:c|alu_decoder:ad" File: C:/Users/VISAGAN H T/eYRC_26-27_Logic-Quest_clean/Task_3/Task_3B/task3b_pl_riscv_cpu/code/components/controller.v Line: 21
+Info (12128): Elaborating entity "datapath" for hierarchy "riscv_cpu:rvcpu|datapath:dp" File: C:/Users/VISAGAN H T/eYRC_26-27_Logic-Quest_clean/Task_3/Task_3B/task3b_pl_riscv_cpu/code/riscv_cpu.v Line: 34
+Info (12128): Elaborating entity "mux2" for hierarchy "riscv_cpu:rvcpu|datapath:dp|mux2:pcmux" File: C:/Users/VISAGAN H T/eYRC_26-27_Logic-Quest_clean/Task_3/Task_3B/task3b_pl_riscv_cpu/code/components/datapath.v Line: 92
+Info (12128): Elaborating entity "reset_ff" for hierarchy "riscv_cpu:rvcpu|datapath:dp|reset_ff:pcreg" File: C:/Users/VISAGAN H T/eYRC_26-27_Logic-Quest_clean/Task_3/Task_3B/task3b_pl_riscv_cpu/code/components/datapath.v Line: 103
+Info (12128): Elaborating entity "adder" for hierarchy "riscv_cpu:rvcpu|datapath:dp|adder:pcadd4" File: C:/Users/VISAGAN H T/eYRC_26-27_Logic-Quest_clean/Task_3/Task_3B/task3b_pl_riscv_cpu/code/components/datapath.v Line: 104
+Info (12128): Elaborating entity "pl_reg_fd" for hierarchy "riscv_cpu:rvcpu|datapath:dp|pl_reg_fd:plfd" File: C:/Users/VISAGAN H T/eYRC_26-27_Logic-Quest_clean/Task_3/Task_3B/task3b_pl_riscv_cpu/code/components/datapath.v Line: 118
+Info (12128): Elaborating entity "reg_file" for hierarchy "riscv_cpu:rvcpu|datapath:dp|reg_file:rf" File: C:/Users/VISAGAN H T/eYRC_26-27_Logic-Quest_clean/Task_3/Task_3B/task3b_pl_riscv_cpu/code/components/datapath.v Line: 131
+Info (12128): Elaborating entity "imm_extend" for hierarchy "riscv_cpu:rvcpu|datapath:dp|imm_extend:ext" File: C:/Users/VISAGAN H T/eYRC_26-27_Logic-Quest_clean/Task_3/Task_3B/task3b_pl_riscv_cpu/code/components/datapath.v Line: 137
+Info (12128): Elaborating entity "pl_reg_de" for hierarchy "riscv_cpu:rvcpu|datapath:dp|pl_reg_de:plde" File: C:/Users/VISAGAN H T/eYRC_26-27_Logic-Quest_clean/Task_3/Task_3B/task3b_pl_riscv_cpu/code/components/datapath.v Line: 194
+Info (12128): Elaborating entity "mux3" for hierarchy "riscv_cpu:rvcpu|datapath:dp|mux3:forward_a" File: C:/Users/VISAGAN H T/eYRC_26-27_Logic-Quest_clean/Task_3/Task_3B/task3b_pl_riscv_cpu/code/components/datapath.v Line: 216
+Info (12128): Elaborating entity "alu" for hierarchy "riscv_cpu:rvcpu|datapath:dp|alu:alu" File: C:/Users/VISAGAN H T/eYRC_26-27_Logic-Quest_clean/Task_3/Task_3B/task3b_pl_riscv_cpu/code/components/datapath.v Line: 230
+Info (12128): Elaborating entity "pl_reg_em" for hierarchy "riscv_cpu:rvcpu|datapath:dp|pl_reg_em:plem" File: C:/Users/VISAGAN H T/eYRC_26-27_Logic-Quest_clean/Task_3/Task_3B/task3b_pl_riscv_cpu/code/components/datapath.v Line: 270
+Info (12128): Elaborating entity "pl_reg_mw" for hierarchy "riscv_cpu:rvcpu|datapath:dp|pl_reg_mw:plmw" File: C:/Users/VISAGAN H T/eYRC_26-27_Logic-Quest_clean/Task_3/Task_3B/task3b_pl_riscv_cpu/code/components/datapath.v Line: 294
+Info (12128): Elaborating entity "mux4" for hierarchy "riscv_cpu:rvcpu|datapath:dp|mux4:resultmux" File: C:/Users/VISAGAN H T/eYRC_26-27_Logic-Quest_clean/Task_3/Task_3B/task3b_pl_riscv_cpu/code/components/datapath.v Line: 306
+Info (12128): Elaborating entity "hazard_unit" for hierarchy "riscv_cpu:rvcpu|datapath:dp|hazard_unit:hu" File: C:/Users/VISAGAN H T/eYRC_26-27_Logic-Quest_clean/Task_3/Task_3B/task3b_pl_riscv_cpu/code/components/datapath.v Line: 330
+Info (12128): Elaborating entity "instr_mem" for hierarchy "instr_mem:instrmem" File: C:/Users/VISAGAN H T/eYRC_26-27_Logic-Quest_clean/Task_3/Task_3B/task3b_pl_riscv_cpu/code/pl_riscv_cpu.v Line: 23
+Warning (10030): Net "instr_ram.data_a" at instr_mem.v(10) has no driver or initial value, using a default initial value '0' File: C:/Users/VISAGAN H T/eYRC_26-27_Logic-Quest_clean/Task_3/Task_3B/task3b_pl_riscv_cpu/code/instr_mem.v Line: 10
+Warning (10030): Net "instr_ram.waddr_a" at instr_mem.v(10) has no driver or initial value, using a default initial value '0' File: C:/Users/VISAGAN H T/eYRC_26-27_Logic-Quest_clean/Task_3/Task_3B/task3b_pl_riscv_cpu/code/instr_mem.v Line: 10
+Warning (10030): Net "instr_ram.we_a" at instr_mem.v(10) has no driver or initial value, using a default initial value '0' File: C:/Users/VISAGAN H T/eYRC_26-27_Logic-Quest_clean/Task_3/Task_3B/task3b_pl_riscv_cpu/code/instr_mem.v Line: 10
+Info (12128): Elaborating entity "data_mem" for hierarchy "data_mem:datamem" File: C:/Users/VISAGAN H T/eYRC_26-27_Logic-Quest_clean/Task_3/Task_3B/task3b_pl_riscv_cpu/code/pl_riscv_cpu.v Line: 24
+Warning (276027): Inferred dual-clock RAM node "riscv_cpu:rvcpu|datapath:dp|reg_file:rf|reg_file_arr_rtl_0" from synchronous design logic.  The read-during-write behavior of a dual-clock RAM is undefined and may not match the behavior of the original design.
+Warning (276027): Inferred dual-clock RAM node "riscv_cpu:rvcpu|datapath:dp|reg_file:rf|reg_file_arr_rtl_1" from synchronous design logic.  The read-during-write behavior of a dual-clock RAM is undefined and may not match the behavior of the original design.
+Info (19000): Inferred 2 megafunctions from design logic
+    Info (276029): Inferred altsyncram megafunction from the following design logic: "riscv_cpu:rvcpu|datapath:dp|reg_file:rf|reg_file_arr_rtl_0" 
+        Info (286033): Parameter OPERATION_MODE set to DUAL_PORT
+        Info (286033): Parameter WIDTH_A set to 32
+        Info (286033): Parameter WIDTHAD_A set to 5
+        Info (286033): Parameter NUMWORDS_A set to 32
+        Info (286033): Parameter WIDTH_B set to 32
+        Info (286033): Parameter WIDTHAD_B set to 5
+        Info (286033): Parameter NUMWORDS_B set to 32
+        Info (286033): Parameter ADDRESS_ACLR_A set to NONE
+        Info (286033): Parameter OUTDATA_REG_B set to UNREGISTERED
+        Info (286033): Parameter ADDRESS_ACLR_B set to NONE
+        Info (286033): Parameter OUTDATA_ACLR_B set to NONE
+        Info (286033): Parameter ADDRESS_REG_B set to CLOCK1
+        Info (286033): Parameter INDATA_ACLR_A set to NONE
+        Info (286033): Parameter WRCONTROL_ACLR_A set to NONE
+        Info (286033): Parameter INIT_FILE set to db/pl_riscv_cpu.ram0_reg_file_c5668544.hdl.mif
+    Info (276029): Inferred altsyncram megafunction from the following design logic: "riscv_cpu:rvcpu|datapath:dp|reg_file:rf|reg_file_arr_rtl_1" 
+        Info (286033): Parameter OPERATION_MODE set to DUAL_PORT
+        Info (286033): Parameter WIDTH_A set to 32
+        Info (286033): Parameter WIDTHAD_A set to 5
+        Info (286033): Parameter NUMWORDS_A set to 32
+        Info (286033): Parameter WIDTH_B set to 32
+        Info (286033): Parameter WIDTHAD_B set to 5
+        Info (286033): Parameter NUMWORDS_B set to 32
+        Info (286033): Parameter ADDRESS_ACLR_A set to NONE
+        Info (286033): Parameter OUTDATA_REG_B set to UNREGISTERED
+        Info (286033): Parameter ADDRESS_ACLR_B set to NONE
+        Info (286033): Parameter OUTDATA_ACLR_B set to NONE
+        Info (286033): Parameter ADDRESS_REG_B set to CLOCK1
+        Info (286033): Parameter INDATA_ACLR_A set to NONE
+        Info (286033): Parameter WRCONTROL_ACLR_A set to NONE
+        Info (286033): Parameter INIT_FILE set to db/pl_riscv_cpu.ram0_reg_file_c5668544.hdl.mif
+Info (12130): Elaborated megafunction instantiation "riscv_cpu:rvcpu|datapath:dp|reg_file:rf|altsyncram:reg_file_arr_rtl_0"
+Info (12133): Instantiated megafunction "riscv_cpu:rvcpu|datapath:dp|reg_file:rf|altsyncram:reg_file_arr_rtl_0" with the following parameter:
+    Info (12134): Parameter "OPERATION_MODE" = "DUAL_PORT"
+    Info (12134): Parameter "WIDTH_A" = "32"
+    Info (12134): Parameter "WIDTHAD_A" = "5"
+    Info (12134): Parameter "NUMWORDS_A" = "32"
+    Info (12134): Parameter "WIDTH_B" = "32"
+    Info (12134): Parameter "WIDTHAD_B" = "5"
+    Info (12134): Parameter "NUMWORDS_B" = "32"
+    Info (12134): Parameter "ADDRESS_ACLR_A" = "NONE"
+    Info (12134): Parameter "OUTDATA_REG_B" = "UNREGISTERED"
+    Info (12134): Parameter "ADDRESS_ACLR_B" = "NONE"
+    Info (12134): Parameter "OUTDATA_ACLR_B" = "NONE"
+    Info (12134): Parameter "ADDRESS_REG_B" = "CLOCK1"
+    Info (12134): Parameter "INDATA_ACLR_A" = "NONE"
+    Info (12134): Parameter "WRCONTROL_ACLR_A" = "NONE"
+    Info (12134): Parameter "INIT_FILE" = "db/pl_riscv_cpu.ram0_reg_file_c5668544.hdl.mif"
+Info (12021): Found 1 design units, including 1 entities, in source file db/altsyncram_84i1.tdf
+    Info (12023): Found entity 1: altsyncram_84i1 File: C:/Users/VISAGAN H T/eYRC_26-27_Logic-Quest_clean/Task_3/Task_3B/task3b_pl_riscv_cpu/db/altsyncram_84i1.tdf Line: 28
+Info (286030): Timing-Driven Synthesis is running
+Info (16010): Generating hard_block partition "hard_block:auto_generated_inst"
+    Info (16011): Adding 0 node(s), including 0 DDIO, 0 PLL, 0 transceiver and 0 LCELL
+Info (21057): Implemented 12036 device resources after synthesis - the final resource count might be different
+    Info (21058): Implemented 67 input pins
+    Info (21059): Implemented 225 output pins
+    Info (21061): Implemented 11680 logic cells
+    Info (21064): Implemented 64 RAM segments
+Info: Quartus Prime Analysis & Synthesis was successful. 0 errors, 6 warnings
+    Info: Peak virtual memory: 4946 megabytes
+    Info: Processing ended: Fri Oct 30 20:29:06 2026
+    Info: Elapsed time: 00:01:01
+    Info: Total CPU time (on all processors): 00:01:15
+
+
