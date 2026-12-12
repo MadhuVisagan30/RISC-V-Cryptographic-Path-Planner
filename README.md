@@ -64,18 +64,17 @@ The Task 3A application is integrated with the custom five-stage pipelined RISC-
 - Pipeline-register reset handling for restarting the CPU between delivery runs while retaining data-memory inputs.
 - A system testbench that supplies encrypted input, checks decrypted output, routes, next-run values, and CPU completion.
 
-### Demonstrated system test
+## Task 3B – Simulation Transcript Outputs
 
-The submitted ModelSim transcript checks encrypted input `E3399C2AAF0E5CA0`, expected decrypted block `0048454C4C4F0C1A`, message `HELLO`, current node 7, pickup node 12, and drop node 26.
+### 1. Initial Decryption and Path Planning
+![Initial Decryption and Path Planning](Task_3B_RISCV_Integration/outputs/task3b_transcript_initial_decryption_and_path_planning.png)
 
-The transcript checks these routes:
+### 2. Repeated Reset Execution
+![Repeated Reset Execution](Task_3B_RISCV_Integration/outputs/task3b_transcript_repeated_reset_runs.png)
 
-```text
-7  -> 5 -> 8 -> 20 -> 27 -> 29 -> 26
-26 -> 29 -> 27 -> 20 -> 8 -> 11 -> 9 -> 12
-```
-
-It also checks the next-run inputs and repeats the second-run scenario across three reset cases. The transcript ends with `No errors encountered, congratulations!`.
+### 3. Final Verification
+![Final Verification](Task_3B_RISCV_Integration/outputs/task3b_transcript_final_verification.png)
+The transcript ends with `No errors encountered, congratulations!`.
 
 ## Synthesis status
 
